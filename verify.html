@@ -38,6 +38,7 @@
 <script src="js/storage.js"></script>
 <script src="js/main.js"></script>
 <script src="js/verify-core.js"></script>
+<script src="js/verify-config.js"></script>
 <script>
 (function(){
  const UI={en:{title:'Verify a credential',lead:'Scan the QR code on an IndustrCons IRE-3 credential, or paste its verification link below.',
@@ -45,13 +46,15 @@
   bad:'Does not match',badd:'The details do not match the checksum. The name, date, programme or number may have been changed.',
   na:'Nothing to check yet',nad:'Open this page by scanning a credential QR code, or paste a verification link below.',
   f:{c:'Credential no.',n:'Name',t:'Programme',co:'Company',d:'Completed',ck:'Checksum'},unk:'Unknown programme (not in catalogue)',
-  note:'What this check does: it confirms that the details in the link were not altered after the credential was generated. It cannot prove that a person actually completed the simulation, because this version has no central register. IndustrCons credentials are practice-simulation credentials, not accredited qualifications. A register-based check is planned for a later version.'},
+  reg:'Register check',regOk:'Registered in the IndustrCons register on',regNo:'Not found in the register. It may not have been registered yet, or it may not be genuine.',regErr:'The register could not be reached right now.',regOff:'Register check is not switched on yet.',regName:'Registered name',
+  note:'What this check does: the checksum confirms that the details in the link were not altered. The register shows that the credential was recorded by the platform at a given time. Neither proves that a person actually completed every task, because tasks are checked in the browser. IndustrCons credentials are practice-simulation credentials, not accredited qualifications.'},
   az:{title:'Sertifikatın yoxlanılması',lead:'IndustrCons IRE-3 sertifikatındakı QR kodu oxudun və ya doğrulama linkini aşağıya yapışdırın.',
   lbl:'Doğrulama linki',btn:'Yoxla',ok:'Sertifikat məlumatları dəyişməyib',okd:'Aşağıdakı məlumatlar bu sertifikatın QR kodundakı yoxlama kodu ilə üst-üstə düşür.',
   bad:'Uyğun gəlmir',badd:'Məlumatlar yoxlama kodu ilə üst-üstə düşmür. Ad, tarix, proqram və ya nömrə dəyişdirilmiş ola bilər.',
   na:'Hələ yoxlanılacaq məlumat yoxdur',nad:'Bu səhifəni sertifikatdakı QR kodu oxudaraq açın və ya doğrulama linkini aşağıya yapışdırın.',
   f:{c:'Sertifikat №',n:'Ad',t:'Proqram',co:'Şirkət',d:'Tamamlanma',ck:'Yoxlama kodu'},unk:'Naməlum proqram (kataloqda yoxdur)',
-  note:'Bu yoxlama nə edir: linkdəki məlumatların sertifikat yaradıldıqdan sonra dəyişdirilmədiyini təsdiqləyir. Mərkəzi reyestr olmadığı üçün şəxsin simulyasiyanı həqiqətən bitirdiyini sübut edə bilməz. IndustrCons sertifikatları təcrübə-simulyasiya sertifikatlarıdır, akkreditasiya olunmuş ixtisas deyil. Reyestr əsaslı yoxlama sonrakı versiyada planlaşdırılıb.'}};
+  reg:'Reyestr yoxlaması',regOk:'IndustrCons reyestrində qeydiyyatdan keçib:',regNo:'Reyestrdə tapılmadı. Hələ qeydə alınmamış və ya həqiqi olmaya bilər.',regErr:'Reyestrə hazırda qoşulmaq mümkün olmadı.',regOff:'Reyestr yoxlaması hələ aktiv edilməyib.',regName:'Qeydə alınmış ad',
+  note:'Bu yoxlama nə edir: yoxlama kodu linkdəki məlumatların dəyişdirilmədiyini təsdiqləyir. Reyestr isə sertifikatın platforma tərəfindən müəyyən vaxtda qeydə alındığını göstərir. Hər ikisi şəxsin bütün tapşırıqları həqiqətən bitirdiyini sübut etmir, çünki tapşırıqlar brauzerdə yoxlanılır. IndustrCons sertifikatları təcrübə-simulyasiya sertifikatlarıdır, akkreditasiya olunmuş ixtisas deyil.'}};
  const $=id=>document.getElementById(id);let lang='en',cat={},cur=location.search;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function fmt(d){if(!/^\d{8}$/.test(d))return d;const y=+d.slice(0,4),m=+d.slice(4,6)-1,dd=+d.slice(6);
@@ -64,7 +67,17 @@
   const ok=okFmt&&IC.verify.sign(f)===f.k;const p=cat[f.t];
   const row=(a,b)=>`<div class="vf-row"><span>${a}</span><span>${esc(b)}</span></div>`;
   o.className='vf-res '+(ok?'vf-ok':'vf-bad');
-  o.innerHTML=`<h2>${ok?'✅':'❌'} ${ok?t.ok:t.bad}</h2><p>${ok?t.okd:t.badd}</p>`+row(t.f.c,f.c)+row(t.f.n,f.n)+row(t.f.t,p?p.title:t.unk)+(p?row(t.f.co,p.company):'')+row(t.f.d,fmt(f.d))+row(t.f.ck,f.k)}
+  o.innerHTML=`<h2>${ok?'✅':'❌'} ${ok?t.ok:t.bad}</h2><p>${ok?t.okd:t.badd}</p>`+row(t.f.c,f.c)+row(t.f.n,f.n)+row(t.f.t,p?p.title:t.unk)+(p?row(t.f.co,p.company):'')+row(t.f.d,fmt(f.d))+row(t.f.ck,f.k)+'<div id="vReg" class="vf-row"><span>'+t.reg+'</span><span id="vRegV"></span></div>';
+  regCheck(f,ok)}
+ async function regCheck(f,ok){const t=UI[lang],v=$('vRegV');if(!v)return;const ep=window.IC_VERIFY_ENDPOINT;
+  if(!ep){v.textContent=t.regOff;return}
+  if(!ok){v.textContent='—';return}
+  v.textContent='…';
+  try{const r=await fetch(ep+(ep.indexOf('?')<0?'?':'&')+'action=lookup&k='+encodeURIComponent(f.k));const j=await r.json();
+   if(!j.ok)throw 0;
+   if(j.found){const d=new Date(j.registeredAt);const ds=isNaN(d)?'':d.toISOString().slice(0,10);v.innerHTML='✅ '+esc(t.regOk)+' '+esc(ds)+(j.name&&j.name!==f.n?'<br>'+esc(t.regName)+': '+esc(j.name):'')}
+   else v.textContent='⚠️ '+t.regNo}
+  catch(e){v.textContent='⚠️ '+t.regErr}}
  async function init(){
   try{lang=localStorage.getItem('ic_lang')||(navigator.language||'en').slice(0,2)}catch(e){} if(!UI[lang])lang='en';
   try{const [a,b]=await Promise.all(['data/tracks/index.json','data/internships/index.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>r.json())));[...a,...b].forEach(x=>cat[x.id]=x)}catch(e){}
