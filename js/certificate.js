@@ -1,5 +1,5 @@
 (async function () {
-  console.log('IndustrCons certificate.js v10 loaded');
+  console.log('IndustrCons certificate.js v11 loaded');
   await IC.i18n.init();
   const params = new URLSearchParams(window.location.search);
   const internshipId = params.get('internshipId');
@@ -283,6 +283,20 @@
   const certNameEl = document.getElementById('certName');
   const defaultName = lang === 'az' ? 'Qonaq Tələbə' : 'Guest Student';
 
+  function registerCredential(name) {
+    const ep = window.IC_VERIFY_ENDPOINT;
+    if (!ep) return;
+    try {
+      const f = { c: rec.certNo, t: internshipId, n: String(name).trim().slice(0, 24), d: IC.verify.ymd(rec.completedAt) };
+      f.k = IC.verify.sign(f);
+      const key = 'ic_reg_' + f.k;
+      if (localStorage.getItem(key)) return;
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(f) })
+        .then(r => r.json()).then(j => { if (j && j.ok) localStorage.setItem(key, '1'); })
+        .catch(() => {});
+    } catch (e) { /* non-blocking */ }
+  }
+
   function renderQr(name) {
     try {
       const qrEl = document.getElementById('qrcode');
@@ -291,6 +305,7 @@
         text: IC.verify.buildUrl(new URL('verify.html', location.href).href.split('?')[0], { c: rec.certNo, t: internshipId, n: String(name).trim().slice(0,24), d: IC.verify.ymd(rec.completedAt) }),
         width: 90, height: 90, correctLevel: QRCode.CorrectLevel.L
       });
+      registerCredential(name);
     } catch (e) {
       console.error('QR render failed (non-blocking):', e);
     }
