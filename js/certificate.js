@@ -26,6 +26,33 @@
   // Finite, hand-maintained skill translation dictionary — keeps the credential
   // strictly single-language even though the underlying internship data is English-only.
   const SKILL_AZ = {
+    "Battery Sizing": "Batareyanın Ölçüləndirilməsi",
+    "Collision Risk Assessment": "Toqquşma Riskinin Qiymətləndirilməsi",
+    "Thrust-to-Weight": "İtələmə/Çəki Nisbəti",
+    "Momentum Management": "İmpulsun İdarəsi",
+    "Staging": "Pillələmə",
+    "Design Reviews": "Layihə Nəzərdən Keçirmələri",
+    "Eclipse Planning": "Tutulma Planlaşdırması",
+    "Ground Sample Distance": "Yer Nümunə Məsafəsi (GSD)",
+    "Reaction Wheels": "Reaksiya Təkərləri",
+    "Orbital Velocity & Period": "Orbital Sürət və Dövr",
+    "Swath & Coverage": "Tutma Zolağı və Əhatə",
+    "Radiator Sizing": "Radiatorun Ölçüləndirilməsi",
+    "Mass & Power Budgets": "Kütlə və Enerji Büdcələri",
+    "Contact Planning": "Əlaqə Seanslarının Planlaşdırılması",
+    "Avoidance Manoeuvres": "Qaçınma Manevrləri",
+    "Anomaly Response": "Anomaliyaya Reaksiya",
+    "Radiative Equilibrium": "Şüalanma Tarazlığı",
+    "Solar Array Sizing": "Günəş Panelinin Ölçüləndirilməsi",
+    "Thermal Coatings": "Termal Örtüklər",
+    "Orbit Raising (Delta-v)": "Orbitin Qaldırılması (Delta-v)",
+    "Debris Awareness": "Kosmik Zibil Məlumatlılığı",
+    "Data Volume & Link Margin": "Data Həcmi və Rabitə Ehtiyatı",
+    "Ground Track": "Yer İzi (Ground Track)",
+    "Data Rate": "Data Sürəti",
+    "Slew Torque": "Dönmə Momenti",
+    "Rocket Equation": "Raket Tənliyi",
+    "Requirements Verification": "Tələblərin Yoxlanılması",
     "Tenant Communication": "Kirayəçilərlə Ünsiyyət",
     "Royalty Calculation": "Royalti Hesablanması",
     "Clearance Search": "Əvvəlcədən Axtarış (Clearance)",
@@ -373,6 +400,7 @@
       const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
       pdf.addImage(imgData, 'PNG', 0, 0, 297, 210);
       pdf.save(`IndustrCons-Credential-${rec.certNo}.pdf`);
+      nudgeLinkedIn();
     } catch (e) {
       console.error(e);
       IC.toast(lang === 'az' ? 'PDF yaradıla bilmədi — internetinizi yoxlayın.' : 'PDF export failed — check your connection (this feature loads libraries from a CDN).');
@@ -388,6 +416,7 @@
     try {
       const canvas = await captureCertPng();
       downloadCanvas(canvas, `IndustrCons-Credential-${rec.certNo}.png`);
+      nudgeLinkedIn();
     } catch (e) {
       console.error(e);
       IC.toast(lang === 'az' ? 'Şəkil yaradıla bilmədi — internet bağlantınızı yoxlayın.' : 'Could not generate the image — check your connection.');
@@ -397,67 +426,112 @@
 
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
-  // LinkedIn caption + auto-download the certificate image so it's ready to attach
-  document.getElementById('shareLinkedInBtn').addEventListener('click', async () => {
+  // ---- LinkedIn: jump straight to the post composer with the text pre-filled ----
+  function getVerifyUrl() {
+    try {
+      return IC.verify.buildUrl(new URL('verify.html', location.href).href.split('?')[0],
+        { c: rec.certNo, t: internshipId, n: String(certNameEl.textContent || defaultName).trim().slice(0, 24), d: IC.verify.ymd(rec.completedAt) });
+    } catch (e) { return ''; }
+  }
+  function categoryTag() {
+    const t = String(data.category || '').replace(/&/g, ' and ').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('');
+    return t ? '#' + t : '';
+  }
+  function buildCaption() {
     const skillsList = (data.skills || []).map(localizedSkill).join(', ');
     const name = certNameEl.textContent || defaultName;
-
-    const captionEn = `🏗️ I'm ${name}, and I just completed the "${certTitleName}" virtual internship at ${data.companyIntro.name} on IndustrCons IRE-3.
-
-I practiced: ${skillsList}.
-
-Real-format engineering documents, a graded case study, and a verified digital credential to show for it. Working through the "${data.caseStudy.title}" case study was the part that stuck with me most.
-
-Thank you to @IndustrCons and its founder @Elvin Asgarov for building a hands-on way to get industry-ready before graduation.
-
-#IndustryReadyEngineer #ConstructionEngineering #AEC #CivilEngineering #IndustrCons
-
-IndustrCons: https://www.linkedin.com/company/industrcons/
-Elvin Asgarov: https://www.linkedin.com/in/elvinasgarov`;
-
-    const captionAz = `🏗️ Mən ${name}, "${data.companyIntro.name}" şirkətində IndustrCons IRE-3 platformasında "${certTitleName}" virtual təcrübəsini tamamladım.
+    const vurl = getVerifyUrl();
+    const cs = String(data.caseStudy.title || '').replace(/^Case Study:\s*/i, '');
+    const tags = ['#IndustrCons', '#VirtualInternship', categoryTag(), lang === 'az' ? '#KarieraInkişafı' : '#CareerDevelopment'].filter(Boolean).join(' ');
+    if (lang === 'az') {
+      return `🎓 Mən ${name}, "${data.companyIntro.name}" ssenarisi üzrə IndustrCons IRE-3 platformasında "${certTitleName}" virtual təcrübəsini tamamladım.
 
 Məşq etdiyim bacarıqlar: ${skillsList}.
 
-Real formatlı mühəndislik sənədləri, qiymətləndirilən keys-study və rəsmi rəqəmsal sertifikat əldə etdim. Ən çox yadımda qalan hissə "${data.caseStudy.title}" keys-study-si oldu.
+Real formatlı tapşırıqlar, qiymətləndirilən keys-study və rəqəmsal sertifikat əldə etdim. Ən çox yadımda qalan hissə "${cs}" keys-study-si oldu.
 
-@IndustrCons və qurucusu @Elvin Asgarov-a, məzun olmadan öncə sənayeyə hazır olmaq üçün bu praktiki imkanı yaratdıqlarına görə təşəkkür edirəm.
+Praktiki təcrübə imkanı yaratdıqları üçün IndustrCons və qurucusu Elvin Asgarov-a təşəkkür edirəm.
 
-#SənayeyəHazırMühəndis #TikintiMühəndisliyi #AEC #MülkiMühəndislik #IndustrCons
+Sertifikatı yoxla: ${vurl}
+
+${tags}
 
 IndustrCons: https://www.linkedin.com/company/industrcons/
 Elvin Asgarov: https://www.linkedin.com/in/elvinasgarov`;
+    }
+    return `🎓 I'm ${name}, and I just completed the "${certTitleName}" virtual internship (${data.companyIntro.name} scenario) on IndustrCons IRE-3.
 
-    const caption = lang === 'az' ? captionAz : captionEn;
+I practiced: ${skillsList}.
+
+Hands-on tasks, a graded case study and a digital credential to show for it. The "${cs}" case study stuck with me most.
+
+Thank you to IndustrCons and its founder Elvin Asgarov for building a practical way to get job-ready.
+
+Verify the credential: ${vurl}
+
+${tags}
+
+IndustrCons: https://www.linkedin.com/company/industrcons/
+Elvin Asgarov: https://www.linkedin.com/in/elvinasgarov`;
+  }
+  function addToProfileUrl() {
+    const d = new Date(rec.completedAt);
+    const q = {
+      startTask: 'CERTIFICATION_NAME',
+      name: (certTitleName + ' — IndustrCons IRE-3').slice(0, 100),
+      organizationName: 'IndustrCons',
+      issueYear: d.getFullYear(), issueMonth: d.getMonth() + 1,
+      certUrl: getVerifyUrl(), certId: rec.certNo
+    };
+    return 'https://www.linkedin.com/profile/add?' + Object.keys(q).map(k => k + '=' + encodeURIComponent(q[k])).join('&');
+  }
+  function composeUrl(text) { return 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text); }
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch (e) { try { const ta = document.getElementById('linkedinCaption'); ta.select(); return document.execCommand('copy'); } catch (x) { return false; } }
+  }
+  function showCaption(caption) {
     document.getElementById('linkedinCaption').value = caption;
     document.getElementById('linkedinCaptionCard').hidden = false;
-    document.getElementById('linkedinCaptionCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
 
+  // Share: open LinkedIn immediately (inside the click, so popup blockers allow it), download the image, fill the text
+  document.getElementById('shareLinkedInBtn').addEventListener('click', async () => {
+    const win = window.open('', '_blank');
+    const caption = buildCaption();
+    showCaption(caption);
+    const copied = await copyText(caption);
     const btn = document.getElementById('shareLinkedInBtn');
     btn.disabled = true;
     try {
       const canvas = await captureCertPng();
       downloadCanvas(canvas, `IndustrCons-Credential-${rec.certNo}.png`);
-      IC.toast(lang === 'az'
-        ? 'Sertifikat şəkli endirildi (Downloads qovluğu). Aşağıdan mətni kopyalayın, LinkedIn açılanda "Add media" ilə həmin şəkli əlavə edin.'
-        : 'Credential image downloaded. Copy the text below, and when LinkedIn opens, use "Add media" to attach the downloaded image.');
     } catch (e) { console.error(e); }
     btn.disabled = false;
+    const url = composeUrl(caption);
+    if (win) { try { win.opener = null; } catch (e) {} win.location.href = url; } else { window.open(url, '_blank'); }
+    IC.toast(lang === 'az'
+      ? 'LinkedIn açıldı, mətn hazırdır' + (copied ? ' (həm də kopyalandı)' : '') + '. Şəkil ikonuna basıb endirilmiş sertifikatı özünüz əlavə edin.'
+      : 'LinkedIn is open with your text ready' + (copied ? ' (also copied)' : '') + '. Click the image icon and attach the certificate you just downloaded.');
   });
 
-  document.getElementById('copyCaptionBtn').addEventListener('click', () => {
+  document.getElementById('copyCaptionBtn').addEventListener('click', async () => {
     const ta = document.getElementById('linkedinCaption');
-    ta.select();
-    const openShare = () => window.open('https://www.linkedin.com/feed/?shareActive=true', '_blank', 'noopener');
-    navigator.clipboard.writeText(ta.value)
-      .then(() => {
-        IC.toast(lang === 'az'
-          ? 'Mətn kopyalandı — LinkedIn açılır. Paylaşım qutusuna yapışdırın (Ctrl/Cmd+V), sonra "Add media" ilə endirilmiş şəkli əlavə edin.'
-          : 'Text copied — opening LinkedIn. Paste it into the post box (Ctrl/Cmd+V), then use "Add media" to attach the downloaded image.');
-        openShare();
-      })
-      .catch(() => { document.execCommand('copy'); openShare(); });
+    const win = window.open('', '_blank');
+    await copyText(ta.value);
+    const url = composeUrl(ta.value);
+    if (win) { try { win.opener = null; } catch (e) {} win.location.href = url; } else { window.open(url, '_blank'); }
   });
+
+  const addBtn = document.getElementById('addProfileBtn');
+  if (addBtn) addBtn.addEventListener('click', () => window.open(addToProfileUrl(), '_blank'));
+
+  // After a download, nudge towards LinkedIn
+  function nudgeLinkedIn() {
+    const tip = document.getElementById('linkedinTip');
+    if (tip) { tip.classList.add('tip-pulse'); setTimeout(() => tip.classList.remove('tip-pulse'), 2500); }
+    IC.toast(lang === 'az' ? 'Endirildi! İndi LinkedIn-də paylaşın: aşağıdakı qutuya baxın.' : 'Downloaded! Now share it on LinkedIn: see the box below.');
+  }
 
   // Scale the fixed landscape canvas to the available width (phones included) — layout never reflows.
   function fitCert() {
