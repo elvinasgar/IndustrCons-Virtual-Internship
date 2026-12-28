@@ -123,6 +123,8 @@
     #certViewport{ position:fixed; top:0; left:0; width:1123px; max-width:none; height:794px !important; overflow:visible; border-radius:0; }
     #credentialCard{ transform:none !important; box-shadow:none; border:0; }
   }
+  @keyframes tipPulse{0%,100%{box-shadow:0 0 0 0 rgba(10,102,194,0)}50%{box-shadow:0 0 0 8px rgba(10,102,194,.25)}}
+  .tip-pulse{animation:tipPulse 1s ease 2}
 </style>
 </head>
 <body data-page="internships">
@@ -219,6 +221,17 @@
         <button class="btn btn-accent" id="shareLinkedInBtn" data-i18n="certificate.share">Share on LinkedIn</button>
       </div>
 
+
+      <div class="card" id="linkedinTip" style="max-width:640px; margin: 22px auto 0; padding:18px; border-left:4px solid #0a66c2;">
+        <h4 style="margin:0 0 6px;" data-i18n="certificate.tipTitle">Recommended: share it on LinkedIn in 3 steps</h4>
+        <ol style="margin:0 0 12px; padding-left:20px; font-size:.92rem; color:var(--ink-soft); line-height:1.55;">
+          <li data-i18n="certificate.tip1">Download your certificate (image or PDF).</li>
+          <li data-i18n="certificate.tip2">Click "Share on LinkedIn": LinkedIn opens with the post text already written.</li>
+          <li data-i18n="certificate.tip3">Click the image icon in the post box and upload the certificate you downloaded.</li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" id="addProfileBtn" data-i18n="certificate.addProfile">Add to LinkedIn profile (Licenses &amp; Certifications)</button>
+      </div>
+
       <div class="card" style="max-width:640px; margin: 26px auto 0; padding:20px;" id="linkedinCaptionCard" hidden>
         <h4 style="margin-top:0;" data-i18n="certificate.linkedinCaptionTitle">Ready-to-post LinkedIn text</h4>
         <textarea id="linkedinCaption" rows="7" readonly style="width:100%; font-family:var(--font-body); padding:12px; border-radius:9px; border:1px solid var(--line);"></textarea>
@@ -239,6 +252,6 @@
 <script src="js/main.js"></script>
 <script src="js/verify-core.js"></script>
 <script src="js/verify-config.js"></script>
-<script src="js/certificate.js?v=11"></script>
+<script src="js/certificate.js?v=12"></script>
 </body>
 </html>

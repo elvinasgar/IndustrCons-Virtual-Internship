@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space &amp; Satellite Engineering — IndustrCons</title>
+<meta name="description" content="Virtual internships in space engineering: satellite systems, orbital mechanics, launch propulsion, thermal, power, attitude control, mission operations, Earth observation and space safety.">
+<link rel="canonical" href="https://elvinasgar.github.io/IndustrCons-Virtual-Internship/space.html">
+<meta property="og:title" content="Space &amp; Satellite Engineering — IndustrCons"><meta property="og:type" content="website">
+<meta property="og:url" content="https://elvinasgar.github.io/IndustrCons-Virtual-Internship/space.html">
+<link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('ic_theme') || 'light');</script>
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/components.css?v=2">
+<style>
+.sp-hero{padding:26px 22px;border-radius:18px;background:radial-gradient(circle at 80% 20%,#1e3a8a 0,#0b1226 60%);color:#fff;margin-bottom:30px;position:relative;overflow:hidden}
+.sp-hero h1{color:#fff;margin:0 0 8px;font-size:var(--step-3)}.sp-hero p{color:#cbd5e1;max-width:680px;margin:0}
+.sp-hero:after{content:"🛰️";position:absolute;right:18px;top:10px;font-size:3.2rem;opacity:.9}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sp-card{display:block;padding:18px;color:var(--ink);text-decoration:none}.sp-card:hover{border-color:#1d4ed8}
+.sp-card h3{margin:6px 0 4px;font-size:1.05rem}.sp-card p{margin:4px 0;font-size:.9rem;color:var(--ink-soft)}
+.sp-life{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 4px}
+.sp-ph{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.85rem}.sp-ph b{display:block;margin-bottom:2px}
+.sp-role{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft);font-size:.92rem}.sp-role:first-child{border-top:0}
+.sp-sec{margin:0 0 38px}.sp-sec h2{font-size:var(--step-2);margin:0 0 6px}.sp-sub{color:var(--ink-soft);margin:0 0 14px;max-width:720px}
+.sp-note{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:12px}
+</style></head>
+<body data-page="tracks">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="navbarInclude"></div>
+<main id="main" class="section-tight"><div class="container">
+ <div class="sp-hero"><h1 id="t1"></h1><p id="t2"></p></div>
+ <section class="sp-sec"><h2 id="h1"></h2><p class="sp-sub" id="p1"></p><div class="sp-grid" id="grid"></div></section>
+ <section class="sp-sec"><h2 id="h2"></h2><p class="sp-sub" id="p2"></p><div class="sp-life" id="life"></div></section>
+ <section class="sp-sec"><h2 id="h3"></h2><p class="sp-sub" id="p3"></p><div class="card" style="padding:6px 18px" id="roles"></div></section>
+ <p class="sp-note" id="note"></p>
+ <p class="sp-note" id="src"></p>
+</div></main>
+<div id="footerInclude"></div>
+<script src="js/i18n.js"></script><script src="js/storage.js"></script><script src="js/main.js"></script>
+<script>
+(function(){
+ const SPACE=['orbitus-space','helion-launch','meridian-ops','terra-observa'];
+ const U={en:{t1:'Space & Satellite Engineering',t2:'Work through the numbers that decide whether a satellite survives: mass and power budgets, orbits, rockets, heat, pointing, operations and debris. Each programme ends with a verified digital credential.',
+  h1:'Nine space simulations',p1:'Start with Satellite Systems or Orbital Mechanics. Each one has hand calculations, an Excel task and a written memo.',h2:'How a space mission progresses',p2:'Real programmes move through phases separated by reviews. This is the general pattern used in space agencies.',
+  h3:'Who does what in space',p3:'Space needs many kinds of engineers. The simulations map to these roles.',
+  ph:[['Pre-Phase A','Concept studies'],['Phase A','Concept and technology development (SRR, MDR/SDR)'],['Phase B','Preliminary design (PDR)'],['Phase C','Final design and fabrication (CDR)'],['Phase D','Assembly, test and launch (ORR, FRR)'],['Phase E','Operations'],['Phase F','Closeout']],
+  roles:[['Systems engineer','Keeps mass, power and requirements consistent across the whole satellite.','satellite-systems-engineer-orbitus'],['Flight dynamics / orbit analyst','Computes orbits, manoeuvres and ground tracks.','orbital-mechanics-analyst-meridian'],['Propulsion engineer','Designs engines and stages to reach orbit.','launch-propulsion-engineer-helion'],['Thermal engineer','Keeps equipment within temperature limits in vacuum.','spacecraft-thermal-engineer-orbitus'],['Power engineer','Sizes solar arrays and batteries.','spacecraft-power-engineer-orbitus'],['Guidance, navigation and control engineer','Points and steers the spacecraft.','gnc-engineer-orbitus'],['Mission operations / flight controller','Commands the satellite and responds to anomalies.','mission-operations-engineer-meridian'],['Payload analyst','Decides what the instrument can observe and how much data it makes.','earth-observation-payload-analyst-terra'],['Space safety analyst','Assesses collision risk and plans avoidance.','space-safety-conjunction-analyst-meridian']],
+  note:'The companies in these scenarios (Orbitus, Helion, Meridian, Terra Observa) are fictional. Numbers use standard physics and simplified models for learning, not real mission data. These are practice simulations, not accredited qualifications.',
+  src:'Sources: ',min:'h',tasks:'tasks',open:'Open'},
+ az:{t1:'Kosmos və Peyk Mühəndisliyi',t2:'Peykin sağ qalmasını müəyyən edən hesablamalarla işləyin: kütlə və enerji büdcələri, orbitlər, raketlər, istilik, istiqamətləndirmə, əməliyyatlar və kosmik zibil. Hər proqram yoxlanıla bilən rəqəmsal sertifikatla bitir.',
+  h1:'Doqquz kosmik simulyasiya',p1:'Peyk Sistemləri və ya Orbital Mexanikadan başlayın. Hər birində əllə hesablama, Excel tapşırığı və yazılı memo var.',h2:'Kosmik missiya necə irəliləyir',p2:'Real proqramlar nəzərdən keçirmələrlə ayrılan mərhələlərdən keçir. Bu, kosmik agentliklərdə işlənən ümumi sxemdir.',
+  h3:'Kosmosda kim nə edir',p3:'Kosmosda müxtəlif mühəndislər lazımdır. Simulyasiyalar bu rollara uyğundur.',
+  ph:[['Pre-Phase A','Konsept tədqiqatları'],['Phase A','Konsept və texnologiya inkişafı (SRR, MDR/SDR)'],['Phase B','İlkin dizayn (PDR)'],['Phase C','Yekun dizayn və istehsal (CDR)'],['Phase D','Yığma, sınaq və buraxılış (ORR, FRR)'],['Phase E','Əməliyyatlar'],['Phase F','Yekunlaşdırma']],
+  roles:[['Sistem mühəndisi','Bütün peykdə kütlə, enerji və tələbləri uzlaşdırır.','satellite-systems-engineer-orbitus'],['Uçuş dinamikası / orbit analitiki','Orbitləri, manevrləri və yer izini hesablayır.','orbital-mechanics-analyst-meridian'],['Mühərrik mühəndisi','Orbitə çatmaq üçün mühərrik və pillələri layihələndirir.','launch-propulsion-engineer-helion'],['Termal mühəndis','Vakuumda avadanlığı temperatur həddində saxlayır.','spacecraft-thermal-engineer-orbitus'],['Enerji mühəndisi','Günəş panellərini və batareyaları ölçüləndirir.','spacecraft-power-engineer-orbitus'],['İstiqamətləndirmə, naviqasiya və idarəetmə (GNC) mühəndisi','Aparatı yönəldir və idarə edir.','gnc-engineer-orbitus'],['Missiya əməliyyatları / uçuş nəzarətçisi','Peyki idarə edir və anomaliyalara reaksiya verir.','mission-operations-engineer-meridian'],['Yük (payload) analitiki','Cihazın nəyi müşahidə edə biləcəyini və nə qədər data yaradacağını müəyyən edir.','earth-observation-payload-analyst-terra'],['Kosmik təhlükəsizlik analitiki','Toqquşma riskini qiymətləndirir və qaçınmanı planlaşdırır.','space-safety-conjunction-analyst-meridian']],
+  note:'Bu ssenarilərdəki şirkətlər (Orbitus, Helion, Meridian, Terra Observa) uydurmadır. Rəqəmlər öyrənmək üçün standart fizika və sadələşdirilmiş modellərə əsaslanır, real missiya datası deyil. Bunlar təcrübə simulyasiyalarıdır, akkreditasiya olunmuş ixtisas deyil.',
+  src:'Mənbələr: ',min:'saat',tasks:'tapşırıq',open:'Aç'}};
+ let lang='en',IDX=[];const $=i=>document.getElementById(i);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const byId={};
+ function draw(){const t=U[lang];['t1','t2','h1','p1','h2','p2','h3','p3'].forEach(k=>$(k).textContent=t[k]);
+  $('grid').innerHTML=IDX.map(x=>`<a class="card sp-card" href="internship-detail.html?id=${encodeURIComponent(x.id)}"><span class="badge">${esc(x.difficulty)}</span><h3>${esc(x.title)}</h3><p>${esc(x.company)}</p><p>${esc(x.skills.join(' · '))}</p><p><strong>${x.durationHours} ${t.min} · ${x.taskCount} ${t.tasks}</strong></p></a>`).join('');
+  $('life').innerHTML=t.ph.map(p=>`<div class="sp-ph"><b>${esc(p[0])}</b>${esc(p[1])}</div>`).join('');
+  $('roles').innerHTML=t.roles.map(r=>`<div class="sp-role"><div style="flex:1"><strong>${esc(r[0])}</strong><br><span style="color:var(--ink-soft)">${esc(r[1])}</span></div><a href="internship-detail.html?id=${r[2]}">${t.open} →</a></div>`).join('');
+  $('note').textContent=t.note;
+  $('src').innerHTML=t.src+'<a href="https://www.nasa.gov/reference/3-0-nasa-program-project-life-cycle/" target="_blank" rel="noopener">NASA — Program/Project Life Cycle</a> · <a href="https://www.csa-asc.gc.ca/eng/jobs/careers-in-space/engineer.asp" target="_blank" rel="noopener">Canadian Space Agency — Careers in space: engineers</a>';
+  document.title=t.t1+' — IndustrCons'}
+ async function init(){
+  try{lang=localStorage.getItem('ic_lang')||'en'}catch(e){} if(!U[lang])lang='en';
+  try{const a=await fetch('data/tracks/index.json',{cache:'no-store'}).then(r=>r.json());IDX=a.filter(x=>SPACE.includes(x.companyId))}catch(e){}
+  draw();if(window.IC&&IC.i18n)IC.i18n.onChange(l=>{if(U[l]&&l!==lang){lang=l;draw()}})}
+ init();
+})();
+</script></body></html>
