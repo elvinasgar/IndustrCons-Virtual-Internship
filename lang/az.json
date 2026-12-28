@@ -11,7 +11,8 @@
     "microsims": "Sürətli Simulyasiyalar",
     "tracksShort": "Peşələr",
     "microsimsShort": "Simulyasiya",
-    "career": "Karyera Bələdçisi"
+    "career": "Karyera Bələdçisi",
+    "simulators": "Mühəndislik Simulyatoru"
   },
   "hero": {
     "eyebrow": "Virtual Təcrübə Platforması · AEC Sənayesi",
@@ -97,7 +98,8 @@
     "help": "Yardım Mərkəzi",
     "tracks": "Peşə Yolları",
     "microsims": "Sürətli Simulyasiyalar",
-    "career": "Karyera Bələdçisi"
+    "career": "Karyera Bələdçisi",
+    "simulators": "Mühəndislik Simulyatoru"
   },
   "dashboard": {
     "welcome": "Yenidən xoş gəldiniz",
@@ -179,13 +181,18 @@
     "saveName": "Yadda saxla",
     "nameSaved": "✓ Yadda saxlanıldı",
     "linkedinCaptionTitle": "LinkedIn üçün hazır mətn",
-    "linkedinCaptionHint": "Bu mətn kopyalanacaq və LinkedIn açılacaq. Paylaşımı yazarkən @IndustrCons və @Elvin Asgarov yazıb siyahıdan seçsəniz, düzgün taqlanacaqlar.",
+    "linkedinCaptionHint": "İstəsəniz mətni redaktə edin. Düymə mətni kopyalayır və LinkedIn-i mətn doldurulmuş halda açır. @IndustrCons kimi qeydlər burada sadə mətndir: paylaşım qutusunda @IndustrCons yenidən yazıb siyahıdan seçin ki, teq olunsun.",
     "copyCaption": "Mətni kopyala və LinkedIn-i aç",
     "downloadPng": "Şəkil kimi yüklə (PNG)",
     "notReadyTitle": "Hələ burada sertifikat yoxdur",
     "notReadyText": "Əvvəlcə təcrübənin tapşırıqlarını, keys-study-ni və testi bitirin — sonra bura qayıdıb bu sertifikatı yaradın.",
     "browseInternships": "Təcrübələrə bax",
-    "verified": "Təsdiqlənib"
+    "verified": "Təsdiqlənib",
+    "tipTitle": "Tövsiyə: LinkedIn-də 3 addımda paylaşın",
+    "tip1": "Sertifikatı yükləyin (şəkil və ya PDF).",
+    "tip2": "\"LinkedIn-də paylaş\" düyməsinə basın: LinkedIn mətn artıq yazılmış halda açılır.",
+    "tip3": "Paylaşım qutusunda şəkil ikonuna basın və yüklədiyiniz sertifikatı özünüz əlavə edin.",
+    "addProfile": "LinkedIn profilinə əlavə et (Licenses & Certifications)"
   },
   "common": {
     "loading": "Yüklənir…",

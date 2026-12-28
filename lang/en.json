@@ -11,7 +11,8 @@
     "microsims": "Micro Simulations",
     "tracksShort": "Tracks",
     "microsimsShort": "Micro Sims",
-    "career": "Career Guide"
+    "career": "Career Guide",
+    "simulators": "Engineering Simulator"
   },
   "hero": {
     "eyebrow": "Virtual Internship Platform · AEC Industry",
@@ -97,7 +98,8 @@
     "help": "Help Center",
     "tracks": "Professional Tracks",
     "microsims": "Micro Simulations",
-    "career": "Career Guide"
+    "career": "Career Guide",
+    "simulators": "Engineering Simulator"
   },
   "dashboard": {
     "welcome": "Welcome back",
@@ -179,13 +181,18 @@
     "saveName": "Save",
     "nameSaved": "✓ Saved",
     "linkedinCaptionTitle": "Ready-to-post LinkedIn text",
-    "linkedinCaptionHint": "This text will be copied and LinkedIn will open. When writing your post, type @IndustrCons and @Elvin Asgarov and select them from the list so they're properly tagged.",
+    "linkedinCaptionHint": "Edit the text if you like. The button copies it and opens LinkedIn with the text filled in. Mentions such as @IndustrCons are plain text here: in the post box, retype @IndustrCons and pick it from the list to tag it.",
     "copyCaption": "Copy text & open LinkedIn",
     "downloadPng": "Download image (PNG)",
     "notReadyTitle": "No certificate here yet",
     "notReadyText": "Finish the internship's tasks, case study, and quiz first — then come back to generate this certificate.",
     "browseInternships": "Browse internships",
-    "verified": "Verified"
+    "verified": "Verified",
+    "tipTitle": "Recommended: share it on LinkedIn in 3 steps",
+    "tip1": "Download your certificate (image or PDF).",
+    "tip2": "Click \"Share on LinkedIn\": LinkedIn opens with the post text already written.",
+    "tip3": "Click the image icon in the post box and upload the certificate you downloaded.",
+    "addProfile": "Add to LinkedIn profile (Licenses & Certifications)"
   },
   "common": {
     "loading": "Loading…",
