@@ -474,5 +474,61 @@
       "Leadership Programme Redesign"
     ],
     "color": "#CA8A04"
+  },
+  {
+    "id": "orbitus-space",
+    "name": "Orbitus Space Systems",
+    "country": "Luxembourg",
+    "founded": 2012,
+    "mission": "Build small and medium satellites that are simple to operate and honest about their margins.",
+    "culture": "Every number carries a margin and every margin has an owner. Reviews are for finding problems, not for approval.",
+    "projects": [
+      "Earth Observation Smallsat Series",
+      "Climate Monitoring Constellation",
+      "Inter-Satellite Link Demonstrator"
+    ],
+    "color": "#1D4ED8"
+  },
+  {
+    "id": "helion-launch",
+    "name": "Helion Launch Services",
+    "country": "France",
+    "founded": 2015,
+    "mission": "Lift small satellites to orbit reliably and often.",
+    "culture": "Margins, tests and the launch rehearsal. Nobody is embarrassed by a delay, everybody is by a skipped check.",
+    "projects": [
+      "Light Launcher Stage 2",
+      "Reusable First Stage Study",
+      "Rideshare Dispenser"
+    ],
+    "color": "#B91C1C"
+  },
+  {
+    "id": "meridian-ops",
+    "name": "Meridian Mission Control",
+    "country": "Germany",
+    "founded": 2008,
+    "mission": "Fly other people's satellites safely, from first contact to graceful end of life.",
+    "culture": "Follow the procedure, log everything, escalate early. Calm is a safety feature.",
+    "projects": [
+      "Early Orbit Operations",
+      "Constellation Flight Dynamics",
+      "Space Safety Desk"
+    ],
+    "color": "#0F766E"
+  },
+  {
+    "id": "terra-observa",
+    "name": "Terra Observa",
+    "country": "Norway",
+    "founded": 2017,
+    "mission": "Turn pixels from orbit into decisions on land, sea and ice.",
+    "culture": "A pixel is only useful if it arrives on time and means something to the customer.",
+    "projects": [
+      "Arctic Ice Monitoring",
+      "Coastal Water Quality",
+      "Agricultural Insight"
+    ],
+    "color": "#047857"
   }
 ]
