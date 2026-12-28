@@ -1,0 +1,293 @@
+{
+ "id": "spacecraft-power-engineer-orbitus",
+ "title": "Spacecraft Power Engineer",
+ "companyId": "orbitus-space",
+ "category": "Power Systems",
+ "difficulty": "Intermediate",
+ "durationHours": 6,
+ "drawingTag": "EPS-136",
+ "skills": [
+  "Solar Array Sizing",
+  "Battery Sizing",
+  "Eclipse Planning"
+ ],
+ "companyIntro": {
+  "name": "Orbitus Space Systems",
+  "country": "Luxembourg",
+  "founded": 2012,
+  "mission": "Build small and medium satellites that are simple to operate and honest about their margins.",
+  "culture": "Every number carries a margin and every margin has an owner. Reviews are for finding problems, not for approval.",
+  "projects": [
+   "Earth Observation Smallsat Series",
+   "Climate Monitoring Constellation",
+   "Inter-Satellite Link Demonstrator"
+  ]
+ },
+ "projectBackground": {
+  "name": "Earth Observation Smallsat — Power System",
+  "client": "Terra Observa (customer)",
+  "location": "Luxembourg, remote",
+  "budget": "Array area limit: 1.0 m2",
+  "timeline": "Review in two weeks",
+  "context": "The satellite must keep 130 W alive through every orbit. You size the battery and the solar array."
+ },
+ "manager": {
+  "name": "Dr. Anna Weiss",
+  "role": "Chief Engineer, Orbitus Space Systems",
+  "note": "The array makes the energy in sunlight, the battery carries you through eclipse. Size for the end of life, not the beginning."
+ },
+ "assignment": {
+  "title": "Size the power system",
+  "brief": "Calculate eclipse energy, battery capacity, array power and area, complete a load table in Excel and write the power note."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Orbit Data",
+   "type": "Report",
+   "note": "95 minutes per orbit; 35 minutes in eclipse; 60 minutes in sunlight."
+  },
+  {
+   "id": "doc-2",
+   "name": "Design Rules",
+   "type": "Policy",
+   "note": "Battery depth of discharge 30%; discharge efficiency 0.9; charge efficiency 0.85."
+  },
+  {
+   "id": "doc-3",
+   "name": "Array Data",
+   "type": "Datasheet",
+   "note": "Cell efficiency 28%; packing and pointing factor 0.85; degradation 2.5% per year for 5 years (12.5%); solar flux 1,361 W/m2."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "eps-1-ecl",
+   "type": "numeric",
+   "title": "Eclipse Energy",
+   "prompt": "A 130 W continuous load runs for 35 minutes in eclipse. How much energy must the battery supply (Wh)?",
+   "answer": 75.8,
+   "tolerance": 0.2,
+   "unit": "Wh",
+   "xp": 30,
+   "workingNote": "130 x 35 / 60 = 75.8 Wh.",
+   "reasoning": "Energy equals power times time.",
+   "tip": "Convert minutes to hours.",
+   "mistake": "Using 95 minutes instead of 35 oversizes the battery.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eps-2-bat",
+   "type": "numeric",
+   "title": "Battery Capacity",
+   "prompt": "Use 30% depth of discharge and 0.9 discharge efficiency. What battery capacity is needed (Wh)?",
+   "answer": 281.0,
+   "tolerance": 1,
+   "unit": "Wh",
+   "xp": 35,
+   "workingNote": "75.83 / (0.3 x 0.9) = 280.9 Wh.",
+   "reasoning": "A shallow depth of discharge extends battery life.",
+   "tip": "Check against the mass budget.",
+   "mistake": "Sizing for 100% discharge shortens battery life dramatically.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eps-3-eol",
+   "type": "numeric",
+   "title": "Array Power at End of Life",
+   "prompt": "The array must power the 130 W load in the 60-minute sunlit period and recharge the battery (charge efficiency 0.85). What is the required array output at end of life (W)?",
+   "answer": 219.2,
+   "tolerance": 0.5,
+   "unit": "W",
+   "xp": 40,
+   "workingNote": "130 x 60/60 + 75.83 / 0.85 = 219.2 Wh over 1 hour = 219.2 W.",
+   "reasoning": "The array supplies the load and recharges the battery in sunlight.",
+   "tip": "State your sunlit-hours assumption.",
+   "mistake": "Ignoring recharge energy undersizes the array.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eps-4-area",
+   "type": "numeric",
+   "title": "Array Area",
+   "prompt": "Beginning-of-life power is EOL / (1 - 0.125). Power per m2 is 1,361 x 0.28 x 0.85. What array area is needed (m2)?",
+   "answer": 0.77,
+   "tolerance": 0.01,
+   "unit": "m2",
+   "xp": 40,
+   "workingNote": "BOL = 219.2 / 0.875 = 250.5 W; area = 250.5 / 323.9 = 0.77 m2.",
+   "reasoning": "Degradation means you start with more than you need at the end.",
+   "tip": "Compare with the 1.0 m2 limit.",
+   "mistake": "Sizing at beginning of life leaves you short in year five.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eps-5-load",
+   "type": "excel-upload",
+   "title": "Battery Sizing Table (Excel)",
+   "prompt": "Eclipse energy in column B (Wh) = load x 35 / 60; capacity in column C (Wh) = energy / (0.3 x 0.9).",
+   "xp": 60,
+   "template": {
+    "fileName": "Battery-Template.xlsx",
+    "sheetName": "Battery",
+    "headers": [
+     "Load (W)",
+     "Eclipse energy (Wh)",
+     "Capacity (Wh)"
+    ],
+    "rows": [
+     [
+      "100",
+      "",
+      ""
+     ],
+     [
+      "130",
+      "",
+      ""
+     ],
+     [
+      "160",
+      "",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "B2",
+     "expected": 58.3,
+     "tolerance": 0.2,
+     "label": "100 W"
+    },
+    {
+     "cell": "C2",
+     "expected": 216.0,
+     "tolerance": 1,
+     "label": "100 W capacity"
+    },
+    {
+     "cell": "B3",
+     "expected": 75.8,
+     "tolerance": 0.2,
+     "label": "130 W"
+    },
+    {
+     "cell": "C3",
+     "expected": 280.9,
+     "tolerance": 1,
+     "label": "130 W capacity"
+    },
+    {
+     "cell": "B4",
+     "expected": 93.3,
+     "tolerance": 0.2,
+     "label": "160 W"
+    },
+    {
+     "cell": "C4",
+     "expected": 345.7,
+     "tolerance": 1,
+     "label": "160 W capacity"
+    }
+   ],
+   "reasoning": "Battery capacity grows linearly with load.",
+   "tip": "Use the same assumptions in every row.",
+   "mistake": "Changing assumptions between rows makes the table useless.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eps-6-note",
+   "type": "text",
+   "title": "Power System Note",
+   "prompt": "Write a 3-5 sentence power system note for the review.",
+   "minLength": 110,
+   "xp": 55,
+   "modelAnswer": "For a 130 W load the battery must supply 75.8 Wh per eclipse, so a 281 Wh battery is needed at 30% depth of discharge. The array must deliver about 219 W at end of life, which after 12.5% degradation means 251 W at beginning of life, or roughly 0.77 m2 of array. That fits within the 1.0 m2 limit with about 23% area margin. The main risk is load growth, so I recommend tracking the power margin at every review.",
+   "reasoning": "A good note reports battery, array, the limit check and the main risk.",
+   "tip": "Battery, array, limit, risk.",
+   "mistake": "Reporting numbers without a margin check leaves the reviewer guessing.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Eclipse Surprise",
+  "background": "A satellite entered a long eclipse season that was not in the power analysis. The battery fell below its limit and the payload was switched off for weeks.",
+  "client": "Satellite operator",
+  "budget": "Weeks of lost data",
+  "timeline": "First year",
+  "challenges": "Only average orbit was analysed.",
+  "constraints": "Late orbit change.",
+  "questions": [
+   "Why was it missed?",
+   "What orbit cases matter?",
+   "How would you protect the battery?"
+  ],
+  "solution": "Orbitus analyses the longest eclipse and worst-case degradation in every power design.",
+  "lessonsLearned": "Design for the worst orbit, not the average."
+ },
+ "quiz": [
+  {
+   "q": "Eclipse energy equals:",
+   "options": [
+    "Power / time",
+    "Mass x time",
+    "Power x eclipse time",
+    "Area"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Array is sized at:",
+   "options": [
+    "Beginning of life",
+    "Launch",
+    "Cost",
+    "End of life"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "Shallow DoD:",
+   "options": [
+    "Extends battery life",
+    "Shortens life",
+    "No effect",
+    "Adds mass"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "Array also must:",
+   "options": [
+    "Recharge the battery",
+    "Heat it",
+    "Steer",
+    "Cool"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "Longest eclipse wasn't analysed",
+    "Strong array",
+    "Good battery",
+    "Short orbit"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "What would you do if the array is too big?",
+   "How does load growth affect the design?",
+   "Why not size for beginning of life?"
+  ]
+ },
+ "certificate": {
+  "name": "Spacecraft Power Engineer — Arrays & Batteries",
+  "nameAz": "Kosmik Aparat Enerji Mühəndisi — Günəş Panelləri və Batareyalar",
+  "totalXp": 260
+ }
+}

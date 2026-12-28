@@ -1,0 +1,287 @@
+{
+ "id": "space-safety-conjunction-analyst-meridian",
+ "title": "Space Safety & Conjunction Analyst",
+ "companyId": "meridian-ops",
+ "category": "Space Safety",
+ "difficulty": "Advanced",
+ "durationHours": 6,
+ "drawingTag": "SSA-140",
+ "skills": [
+  "Collision Risk Assessment",
+  "Avoidance Manoeuvres",
+  "Debris Awareness"
+ ],
+ "companyIntro": {
+  "name": "Meridian Mission Control",
+  "country": "Germany",
+  "founded": 2008,
+  "mission": "Fly other people's satellites safely, from first contact to graceful end of life.",
+  "culture": "Follow the procedure, log everything, escalate early. Calm is a safety feature.",
+  "projects": [
+   "Early Orbit Operations",
+   "Constellation Flight Dynamics",
+   "Space Safety Desk"
+  ]
+ },
+ "projectBackground": {
+  "name": "Space Safety Desk — Conjunction Alert",
+  "client": "Orbitus Space Systems (customer)",
+  "location": "Darmstadt, on-site",
+  "budget": "Propellant remaining: 18 kg",
+  "timeline": "Decision within 24 hours",
+  "context": "A debris object may pass close to a customer satellite. You assess the risk and recommend whether to manoeuvre."
+ },
+ "manager": {
+  "name": "Jonas Brandt",
+  "role": "Head of Space Safety, Meridian Mission Control",
+  "note": "A manoeuvre costs fuel and creates new risk. Don't do it without the numbers, and don't skip it when the numbers say so."
+ },
+ "assignment": {
+  "title": "Decide whether to avoid",
+  "brief": "Calculate the shift from a small burn, the burn needed for a target shift, compare risk with the threshold, rank events in Excel and write the recommendation."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Orbit Data",
+   "type": "Report",
+   "note": "Semi-major axis 6,921 km; speed 7.589 km/s."
+  },
+  {
+   "id": "doc-2",
+   "name": "Conjunction Message",
+   "type": "Alert",
+   "note": "Collision probability 2.5e-4; operator threshold 1e-4."
+  },
+  {
+   "id": "doc-3",
+   "name": "Manoeuvre Rule",
+   "type": "Procedure",
+   "note": "Along-track shift per orbit is about 3 x pi x delta-a, where delta-a = 2 x a x dv / v."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "ssa-1-shift",
+   "type": "numeric",
+   "title": "Shift from a Small Burn",
+   "prompt": "A prograde burn of 0.1 m/s. Using delta-a = 2 a dv / v, what along-track shift (m) results after one orbit (about 3 pi delta-a)?",
+   "answer": 1719,
+   "tolerance": 5,
+   "unit": "m",
+   "xp": 40,
+   "workingNote": "delta-a = 2 x 6,921,000 x 0.1 / 7,589 = 182.4 m; 3 pi x 182.4 = 1,719 m.",
+   "reasoning": "A tiny burn changes the period and the object drifts away.",
+   "tip": "Burn well before the closest approach.",
+   "mistake": "Expecting an instant shift ignores the time needed to drift.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ssa-2-dv",
+   "type": "numeric",
+   "title": "Burn for a Target Shift",
+   "prompt": "How much delta-v (m/s) is needed to shift the satellite 2,000 m along track in one orbit?",
+   "answer": 0.116,
+   "tolerance": 0.002,
+   "unit": "m/s",
+   "xp": 40,
+   "workingNote": "dv = 2,000 / (3 pi) x v / (2 a) = 0.116 m/s.",
+   "reasoning": "Small burns are enough if made early.",
+   "tip": "Check the propellant budget.",
+   "mistake": "Overshooting wastes fuel and shortens mission life.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ssa-3-ratio",
+   "type": "numeric",
+   "title": "Risk Ratio",
+   "prompt": "The collision probability is 2.5e-4 and the threshold is 1e-4. What is the ratio (probability / threshold)?",
+   "answer": 2.5,
+   "tolerance": 0.05,
+   "unit": "ratio",
+   "xp": 30,
+   "workingNote": "2.5e-4 / 1e-4 = 2.5.",
+   "reasoning": "Above 1 means the event exceeds your threshold.",
+   "tip": "Look at uncertainty as well as the number.",
+   "mistake": "Treating any non-zero probability the same wastes fuel.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ssa-4-check",
+   "type": "multiselect",
+   "title": "Before Manoeuvring",
+   "prompt": "Select checks to make before an avoidance burn.",
+   "options": [
+    "Burn immediately without screening",
+    "Confirm propellant and operational impact",
+    "Check that the burn does not create a new conjunction",
+    "Use the latest tracking data and covariance",
+    "Skip checks because the probability is high"
+   ],
+   "correctIndices": [
+    1,
+    2,
+    3
+   ],
+   "xp": 40,
+   "reasoning": "A burn must reduce risk, not create it.",
+   "tip": "Screen the new trajectory.",
+   "mistake": "Burning blind can create a new conjunction.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ssa-5-events",
+   "type": "excel-upload",
+   "title": "Event Ranking (Excel)",
+   "prompt": "Ratio in column D = collision probability / threshold.",
+   "xp": 55,
+   "template": {
+    "fileName": "Events-Template.xlsx",
+    "sheetName": "Events",
+    "headers": [
+     "Event",
+     "Probability",
+     "Threshold",
+     "Ratio"
+    ],
+    "rows": [
+     [
+      "Event A",
+      "2e-05",
+      "0.0001",
+      ""
+     ],
+     [
+      "Event B",
+      "0.00025",
+      "0.0001",
+      ""
+     ],
+     [
+      "Event C",
+      "0.0001",
+      "0.0001",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "D2",
+     "expected": 0.2,
+     "tolerance": 0.01,
+     "label": "Event A"
+    },
+    {
+     "cell": "D3",
+     "expected": 2.5,
+     "tolerance": 0.05,
+     "label": "Event B"
+    },
+    {
+     "cell": "D4",
+     "expected": 1.0,
+     "tolerance": 0.01,
+     "label": "Event C"
+    }
+   ],
+   "reasoning": "Event B is the one to act on.",
+   "tip": "Sort by ratio and by time to closest approach.",
+   "mistake": "Ranking by probability alone ignores your threshold.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ssa-6-rec",
+   "type": "text",
+   "title": "Manoeuvre Recommendation",
+   "prompt": "Write a 3-5 sentence recommendation to the satellite operator.",
+   "minLength": 110,
+   "xp": 55,
+   "modelAnswer": "The collision probability of 2.5e-4 is 2.5 times our 1e-4 threshold, so I recommend an avoidance manoeuvre. A prograde burn of about 0.12 m/s executed a full orbit before closest approach shifts the satellite about 2 km along track. Before execution we must confirm with the latest tracking data that the burn does not create a new conjunction and that propellant is sufficient. If the updated probability falls below the threshold, we will cancel the burn.",
+   "reasoning": "A good recommendation gives the risk, the action, the checks and an exit condition.",
+   "tip": "Risk, action, checks, exit.",
+   "mistake": "Recommending without exit criteria wastes fuel.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Late Alert",
+  "background": "A satellite operator received a close-approach warning only hours before the event and had no time to prepare a manoeuvre. The objects passed within a few hundred metres.",
+  "client": "Satellite operator",
+  "budget": "Near miss",
+  "timeline": "Single event",
+  "challenges": "Late data and no standing procedure.",
+  "constraints": "Operator unprepared.",
+  "questions": [
+   "Why was there no time?",
+   "What procedure would help?",
+   "How would you prepare?"
+  ],
+  "solution": "Meridian runs a standing screening process and rehearsed manoeuvre procedure.",
+  "lessonsLearned": "Prepare before the alert."
+ },
+ "quiz": [
+  {
+   "q": "Collision risk uses:",
+   "options": [
+    "Colour",
+    "Mass",
+    "Probability against a threshold",
+    "Price"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "A small burn works:",
+   "options": [
+    "Instantly",
+    "Never",
+    "If done early",
+    "At closest approach"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Delta-a depends on:",
+   "options": [
+    "Colour",
+    "Mass only",
+    "Velocity change",
+    "Weather"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Before burning:",
+   "options": [
+    "Skip",
+    "Guess",
+    "Ignore tracking",
+    "Screen the new path"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "No time to prepare",
+    "Strong plan",
+    "Low debris",
+    "Good tracking"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "When would you not manoeuvre?",
+   "How do you explain probability to a manager?",
+   "What if the burn fails?"
+  ]
+ },
+ "certificate": {
+  "name": "Space Safety & Conjunction Analyst — Risk & Avoidance",
+  "nameAz": "Kosmik Təhlükəsizlik və Toqquşma Analitiki — Risk və Qaçınma",
+  "totalXp": 260
+ }
+}

@@ -1,0 +1,301 @@
+{
+ "id": "orbital-mechanics-analyst-meridian",
+ "title": "Orbital Mechanics Analyst",
+ "companyId": "meridian-ops",
+ "category": "Flight Dynamics",
+ "difficulty": "Intermediate",
+ "durationHours": 7,
+ "drawingTag": "ORB-133",
+ "skills": [
+  "Orbital Velocity & Period",
+  "Orbit Raising (Delta-v)",
+  "Ground Track"
+ ],
+ "companyIntro": {
+  "name": "Meridian Mission Control",
+  "country": "Germany",
+  "founded": 2008,
+  "mission": "Fly other people's satellites safely, from first contact to graceful end of life.",
+  "culture": "Follow the procedure, log everything, escalate early. Calm is a safety feature.",
+  "projects": [
+   "Early Orbit Operations",
+   "Constellation Flight Dynamics",
+   "Space Safety Desk"
+  ]
+ },
+ "projectBackground": {
+  "name": "Early Orbit Operations — Smallsat Delivery",
+  "client": "Orbitus Space Systems (customer)",
+  "location": "Darmstadt, on-site",
+  "budget": "Propellant budget: limited, 22 kg",
+  "timeline": "Orbit raising in 10 days",
+  "context": "A smallsat was released into a 300 km orbit. It must reach 550 km. The mission needs speed, period and fuel numbers before the burn is approved."
+ },
+ "manager": {
+  "name": "Jonas Brandt",
+  "role": "Head of Flight Dynamics, Meridian Mission Control",
+  "note": "Use the right constants, state your assumptions, and show units. A burn is irreversible."
+ },
+ "assignment": {
+  "title": "Plan the orbit raise",
+  "brief": "Calculate orbital speed and period, the delta-v for a two-burn Hohmann transfer, the ground-track shift per orbit, complete an orbit table in Excel and explain the result."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Constants",
+   "type": "Reference",
+   "note": "Earth's mean radius 6,371 km; gravitational parameter 398,600.4418 km3/s2; Earth rotates 15.04 degrees per hour."
+  },
+  {
+   "id": "doc-2",
+   "name": "Mission Request",
+   "type": "Request",
+   "note": "Raise a circular orbit from 300 km to 550 km altitude."
+  },
+  {
+   "id": "doc-3",
+   "name": "Orbit Options",
+   "type": "Table",
+   "note": "Altitudes under review: 400, 550 and 800 km."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "orb-1-v",
+   "type": "numeric",
+   "title": "Orbital Speed",
+   "prompt": "A circular orbit at 550 km altitude. What is the orbital speed (km/s)? Use v = sqrt(mu / r).",
+   "answer": 7.589,
+   "tolerance": 0.01,
+   "unit": "km/s",
+   "xp": 35,
+   "workingNote": "r = 6,371 + 550 = 6,921 km; v = sqrt(398,600.4418 / 6,921) = 7.589 km/s.",
+   "reasoning": "Orbital speed depends on the radius from Earth's centre.",
+   "tip": "Always add Earth's radius to the altitude.",
+   "mistake": "Using altitude instead of radius gives a large error.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "orb-2-T",
+   "type": "numeric",
+   "title": "Orbital Period",
+   "prompt": "What is the orbital period at 550 km (minutes)? Use T = 2 x pi x sqrt(r^3 / mu).",
+   "answer": 95.5,
+   "tolerance": 0.1,
+   "unit": "min",
+   "xp": 35,
+   "workingNote": "T = 2 pi sqrt(6,921^3 / 398,600.4418) = 5,730 s = 95.5 min.",
+   "reasoning": "Period tells you how often you can contact the satellite.",
+   "tip": "Convert seconds to minutes carefully.",
+   "mistake": "Mixing km and m in the formula gives nonsense.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "orb-3-dv",
+   "type": "numeric",
+   "title": "Hohmann Transfer Delta-v",
+   "prompt": "Raise a circular 300 km orbit to a circular 550 km orbit with two burns. What is the total delta-v (m/s)? Use the Hohmann transfer formulas.",
+   "answer": 140.9,
+   "tolerance": 1,
+   "unit": "m/s",
+   "xp": 45,
+   "workingNote": "Burn 1 = 70.76 m/s, burn 2 = 70.12 m/s, total = 140.9 m/s.",
+   "reasoning": "Two tangential burns raise the orbit efficiently.",
+   "tip": "Check the result against the propellant budget.",
+   "mistake": "Forgetting the second (circularising) burn halves the answer.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "orb-4-lon",
+   "type": "numeric",
+   "title": "Ground-Track Shift",
+   "prompt": "The period is 95.5 minutes and Earth rotates 15.04 degrees per hour. By how many degrees of longitude does the ground track shift west per orbit?",
+   "answer": 23.9,
+   "tolerance": 0.1,
+   "unit": "degrees",
+   "xp": 35,
+   "workingNote": "95.5 / 60 x 15.04 = 23.9 degrees.",
+   "reasoning": "The ground track moves because Earth turns under the orbit.",
+   "tip": "Use this to plan ground-station passes.",
+   "mistake": "Ignoring Earth rotation makes passes unpredictable.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "orb-5-table",
+   "type": "excel-upload",
+   "title": "Orbit Table (Excel)",
+   "prompt": "Radius (C) = 6371 + altitude; speed (D) = SQRT(398600.4418 / C) km/s; period (E) = 2*PI()*SQRT(C^3/398600.4418)/60 minutes.",
+   "xp": 60,
+   "template": {
+    "fileName": "Orbit-Template.xlsx",
+    "sheetName": "Orbits",
+    "headers": [
+     "Altitude (km)",
+     "Reference",
+     "Radius (km)",
+     "Speed (km/s)",
+     "Period (min)"
+    ],
+    "rows": [
+     [
+      "400",
+      "LEO low",
+      "",
+      "",
+      ""
+     ],
+     [
+      "550",
+      "LEO mid",
+      "",
+      "",
+      ""
+     ],
+     [
+      "800",
+      "LEO high",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "D2",
+     "expected": 7.673,
+     "tolerance": 0.01,
+     "label": "Speed 400"
+    },
+    {
+     "cell": "E2",
+     "expected": 92.41,
+     "tolerance": 0.1,
+     "label": "Period 400"
+    },
+    {
+     "cell": "D3",
+     "expected": 7.589,
+     "tolerance": 0.01,
+     "label": "Speed 550"
+    },
+    {
+     "cell": "E3",
+     "expected": 95.5,
+     "tolerance": 0.1,
+     "label": "Period 550"
+    },
+    {
+     "cell": "D4",
+     "expected": 7.456,
+     "tolerance": 0.01,
+     "label": "Speed 800"
+    },
+    {
+     "cell": "E4",
+     "expected": 100.72,
+     "tolerance": 0.1,
+     "label": "Period 800"
+    }
+   ],
+   "reasoning": "Higher orbits are slower and have longer periods.",
+   "tip": "Fill one row correctly and copy the formulas down.",
+   "mistake": "Typing results by hand means a mistake cannot be traced.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "orb-6-note",
+   "type": "text",
+   "title": "Flight Dynamics Note",
+   "prompt": "Write a 3-5 sentence note to the mission manager explaining the orbit-raising plan.",
+   "minLength": 110,
+   "xp": 55,
+   "modelAnswer": "The satellite will be raised from 300 km to 550 km with a two-burn Hohmann transfer, requiring a total delta-v of about 141 m/s. At 550 km the orbital speed is 7.59 km/s and the period is 95.5 minutes, so the ground track shifts 23.9 degrees west each orbit. I recommend executing the first burn after the next ground-station pass so telemetry can confirm the result before the circularising burn. The propellant cost should be confirmed against the remaining budget before approval.",
+   "reasoning": "A good note gives the plan, key numbers, sequence and a check against constraints.",
+   "tip": "Plan, numbers, sequence, constraint.",
+   "mistake": "Numbers without units or assumptions can't be checked.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Wrong Units",
+  "background": "A manoeuvre was planned with a radius entered in metres in a formula expecting kilometres. The error was caught in review hours before the burn.",
+  "client": "Satellite operator",
+  "budget": "Mission at risk",
+  "timeline": "One day before burn",
+  "challenges": "Unit mismatch in a spreadsheet.",
+  "constraints": "No independent check.",
+  "questions": [
+   "Why did it happen?",
+   "How would you catch it?",
+   "Who should review burns?"
+  ],
+  "solution": "Meridian requires an independent second calculation and a units check for every manoeuvre.",
+  "lessonsLearned": "Two independent calculations beat one careful one."
+ },
+ "quiz": [
+  {
+   "q": "Orbital speed depends on:",
+   "options": [
+    "Radius from Earth's centre",
+    "Altitude only",
+    "Satellite mass",
+    "Colour"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "Higher orbit means:",
+   "options": [
+    "Faster",
+    "Same",
+    "Slower and longer period",
+    "Shorter period"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "A Hohmann transfer uses:",
+   "options": [
+    "One burn",
+    "Three burns",
+    "No burn",
+    "Two burns"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "Ground track shifts because:",
+   "options": [
+    "The satellite stops",
+    "Gravity changes",
+    "Sun moves",
+    "Earth rotates"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "A units mismatch went unchecked",
+    "Weather",
+    "Low fuel",
+    "Bad antenna"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "Why do you want a second person to check a burn?",
+   "What happens if you burn at the wrong time?",
+   "How would you explain delta-v to a manager?"
+  ]
+ },
+ "certificate": {
+  "name": "Orbital Mechanics Analyst — Orbits & Delta-v",
+  "nameAz": "Orbital Mexanika Analitiki — Orbitlər və Delta-v",
+  "totalXp": 265
+ }
+}

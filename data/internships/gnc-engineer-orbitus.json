@@ -1,0 +1,278 @@
+{
+ "id": "gnc-engineer-orbitus",
+ "title": "Attitude Control (GNC) Engineer",
+ "companyId": "orbitus-space",
+ "category": "Guidance & Control",
+ "difficulty": "Advanced",
+ "durationHours": 7,
+ "drawingTag": "GNC-137",
+ "skills": [
+  "Slew Torque",
+  "Reaction Wheels",
+  "Momentum Management"
+ ],
+ "companyIntro": {
+  "name": "Orbitus Space Systems",
+  "country": "Luxembourg",
+  "founded": 2012,
+  "mission": "Build small and medium satellites that are simple to operate and honest about their margins.",
+  "culture": "Every number carries a margin and every margin has an owner. Reviews are for finding problems, not for approval.",
+  "projects": [
+   "Earth Observation Smallsat Series",
+   "Climate Monitoring Constellation",
+   "Inter-Satellite Link Demonstrator"
+  ]
+ },
+ "projectBackground": {
+  "name": "Earth Observation Smallsat — Attitude Control",
+  "client": "Terra Observa (customer)",
+  "location": "Luxembourg, remote",
+  "budget": "Pointing requirement: 0.05 degrees",
+  "timeline": "Design review in three weeks",
+  "context": "The camera must be pointed accurately and re-pointed quickly. You decide whether the wheels can do the job."
+ },
+ "manager": {
+  "name": "Dr. Anna Weiss",
+  "role": "Chief Engineer, Orbitus Space Systems",
+  "note": "Control is momentum and time. Know what the wheels can store and what the orbit pushes into them."
+ },
+ "assignment": {
+  "title": "Size the attitude control",
+  "brief": "Calculate slew torque and rate, wheel saturation time, choose the desaturation method, complete a slew table in Excel and write the control note."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Spacecraft Data",
+   "type": "Table",
+   "note": "Inertia about the slew axis 8 kg m2."
+  },
+  {
+   "id": "doc-2",
+   "name": "Manoeuvre Requirement",
+   "type": "Requirement",
+   "note": "90 degree slew in 60 seconds (accelerate half the time, decelerate half)."
+  },
+  {
+   "id": "doc-3",
+   "name": "Wheel Data",
+   "type": "Datasheet",
+   "note": "Momentum capacity 0.2 N m s; secular disturbance torque 1.5e-5 N m."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "gnc-1-torque",
+   "type": "numeric",
+   "title": "Slew Torque",
+   "prompt": "Rotate 90 degrees (1.5708 rad) in 60 s with constant acceleration then deceleration, inertia 8 kg m2. What torque is needed (mN m)? Torque = 4 x angle x I / t^2.",
+   "answer": 13.96,
+   "tolerance": 0.05,
+   "unit": "mN m",
+   "xp": 40,
+   "workingNote": "4 x 1.5708 x 8 / 3,600 = 0.01396 N m = 13.96 mN m.",
+   "reasoning": "Bang-bang slews need torque to start and stop.",
+   "tip": "Convert to mN m for wheel datasheets.",
+   "mistake": "Forgetting the 4 gives a quarter of the torque.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "gnc-2-rate",
+   "type": "numeric",
+   "title": "Peak Slew Rate",
+   "prompt": "What is the peak rotation rate (degrees per second) at the half-way point of the same slew?",
+   "answer": 3.0,
+   "tolerance": 0.02,
+   "unit": "deg/s",
+   "xp": 35,
+   "workingNote": "Peak rate = angle acceleration x t/2 = 0.001745 x 30 = 0.0524 rad/s = 3.0 deg/s.",
+   "reasoning": "Peak rate is twice the average rate.",
+   "tip": "Check against sensor and camera limits.",
+   "mistake": "Using the average rate hides the peak.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "gnc-3-sat",
+   "type": "numeric",
+   "title": "Wheel Saturation Time",
+   "prompt": "A secular disturbance torque of 1.5e-5 N m accumulates momentum in a wheel with capacity 0.2 N m s. How long until it saturates (hours)?",
+   "answer": 3.7,
+   "tolerance": 0.05,
+   "unit": "hours",
+   "xp": 40,
+   "workingNote": "0.2 / 1.5e-5 = 13,333 s = 3.7 h.",
+   "reasoning": "Without dumping, wheels eventually run out of capacity.",
+   "tip": "Plan desaturation well before this time.",
+   "mistake": "Ignoring secular torques leads to loss of control.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "gnc-4-mtq",
+   "type": "mcq",
+   "title": "Desaturation",
+   "prompt": "How do magnetorquers help reaction wheels?",
+   "options": [
+    "They push against Earth's magnetic field to remove stored momentum",
+    "They spin the wheels faster",
+    "They cool the wheels",
+    "They store extra fuel"
+   ],
+   "correctIndex": 0,
+   "xp": 35,
+   "reasoning": "Magnetorquers exchange momentum with the environment without propellant.",
+   "tip": "Use them in low Earth orbit.",
+   "mistake": "They do not work far from a planet with a magnetic field.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "gnc-5-slew",
+   "type": "excel-upload",
+   "title": "Slew Torque Table (Excel)",
+   "prompt": "Torque in column C (mN m) = 4 x RADIANS(angle) x 8 / time^2 x 1000.",
+   "xp": 55,
+   "template": {
+    "fileName": "Slew-Template.xlsx",
+    "sheetName": "Slews",
+    "headers": [
+     "Angle (deg)",
+     "Time (s)",
+     "Torque (mN m)"
+    ],
+    "rows": [
+     [
+      "90",
+      "60",
+      ""
+     ],
+     [
+      "30",
+      "30",
+      ""
+     ],
+     [
+      "180",
+      "120",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "C2",
+     "expected": 13.96,
+     "tolerance": 0.05,
+     "label": "90 deg"
+    },
+    {
+     "cell": "C3",
+     "expected": 18.62,
+     "tolerance": 0.05,
+     "label": "30 deg"
+    },
+    {
+     "cell": "C4",
+     "expected": 6.98,
+     "tolerance": 0.05,
+     "label": "180 deg"
+    }
+   ],
+   "reasoning": "Faster slews need much more torque.",
+   "tip": "Torque scales with 1 / time squared.",
+   "mistake": "Treating torque as proportional to 1 / time underestimates fast slews.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "gnc-6-note",
+   "type": "text",
+   "title": "Control Note",
+   "prompt": "Write a 3-5 sentence control note on the slew requirement and wheel sizing.",
+   "minLength": 110,
+   "xp": 55,
+   "modelAnswer": "A 90 degree slew in 60 seconds needs about 14 mN m and reaches a peak rate of 3 degrees per second, which the wheels can supply. Disturbance torques would saturate the wheels in about 3.7 hours, so magnetorquers must dump momentum at least every orbit. A faster slew of 30 degrees in 30 seconds needs 18.6 mN m, so wheel torque margin should be checked. I recommend confirming the rate against the camera limits before the review.",
+   "reasoning": "A good note covers torque, rate, saturation, the dumping plan and open checks.",
+   "tip": "Torque, rate, saturation, dumping.",
+   "mistake": "Ignoring momentum management leaves a satellite that tumbles in days.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Saturated Wheels",
+  "background": "A satellite lost pointing after several days because the momentum dumping schedule was based on a disturbance estimate that was too low.",
+  "client": "Satellite operator",
+  "budget": "Two weeks of lost imaging",
+  "timeline": "Early operations",
+  "challenges": "Disturbance torque underestimated.",
+  "constraints": "Late software patch.",
+  "questions": [
+   "Why were wheels saturated?",
+   "How would you detect it earlier?",
+   "What is the safe response?"
+  ],
+  "solution": "Orbitus now monitors wheel speed trends and dumps momentum with margin.",
+  "lessonsLearned": "Trend wheel momentum and dump early."
+ },
+ "quiz": [
+  {
+   "q": "Slew torque grows with:",
+   "options": [
+    "Time",
+    "1 / time squared",
+    "Colour",
+    "Mass only"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "q": "Peak rate is:",
+   "options": [
+    "Equal",
+    "Half",
+    "Zero",
+    "Twice the average"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "Saturation time equals:",
+   "options": [
+    "Torque / capacity",
+    "Mass",
+    "Capacity / disturbance torque",
+    "Rate"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Magnetorquers:",
+   "options": [
+    "Add fuel",
+    "Dump momentum",
+    "Cool",
+    "Steer antennas"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "Disturbance was underestimated",
+    "Strong wheels",
+    "Short mission",
+    "Weather"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "What is the trade-off between slew time and torque?",
+   "How would you spot wheel saturation in telemetry?",
+   "What happens in safe mode?"
+  ]
+ },
+ "certificate": {
+  "name": "Attitude Control (GNC) Engineer — Slews & Momentum",
+  "nameAz": "Orientasiya İdarəetmə (GNC) Mühəndisi — Dönmələr və İmpuls",
+  "totalXp": 260
+ }
+}

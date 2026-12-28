@@ -1,0 +1,282 @@
+{
+ "id": "mission-operations-engineer-meridian",
+ "title": "Mission Operations Engineer (Flight Controller)",
+ "companyId": "meridian-ops",
+ "category": "Mission Operations",
+ "difficulty": "Intermediate",
+ "durationHours": 6,
+ "drawingTag": "MOC-138",
+ "skills": [
+  "Contact Planning",
+  "Data Volume & Link Margin",
+  "Anomaly Response"
+ ],
+ "companyIntro": {
+  "name": "Meridian Mission Control",
+  "country": "Germany",
+  "founded": 2008,
+  "mission": "Fly other people's satellites safely, from first contact to graceful end of life.",
+  "culture": "Follow the procedure, log everything, escalate early. Calm is a safety feature.",
+  "projects": [
+   "Early Orbit Operations",
+   "Constellation Flight Dynamics",
+   "Space Safety Desk"
+  ]
+ },
+ "projectBackground": {
+  "name": "Earth Observation Smallsat — Routine Operations",
+  "client": "Terra Observa (customer)",
+  "location": "Darmstadt, on-site",
+  "budget": "Operations budget: fixed",
+  "timeline": "Daily operations",
+  "context": "The satellite generates more data than it can send down. You plan passes and handle the telemetry limits and a minor anomaly."
+ },
+ "manager": {
+  "name": "Jonas Brandt",
+  "role": "Flight Director, Meridian Mission Control",
+  "note": "Follow the procedure, log everything, escalate early. We fly the checklist, not the hunch."
+ },
+ "assignment": {
+  "title": "Plan the passes and protect the spacecraft",
+  "brief": "Calculate downlink capacity and backlog, check link margin, respond to telemetry limits, complete a pass table in Excel and write a handover note."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Pass Plan",
+   "type": "Schedule",
+   "note": "5 ground-station passes per day, 8 minutes each; downlink rate 50 Mbit/s."
+  },
+  {
+   "id": "doc-2",
+   "name": "Data Generation",
+   "type": "Report",
+   "note": "Imaging generates 20 GB per day; onboard recorder 60 GB."
+  },
+  {
+   "id": "doc-3",
+   "name": "Link Data",
+   "type": "Report",
+   "note": "Required Eb/N0 10 dB; predicted received Eb/N0 13.5 dB."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "moc-1-vol",
+   "type": "numeric",
+   "title": "Daily Downlink Volume",
+   "prompt": "Five 8-minute passes a day at 50 Mbit/s. How much can be downlinked per day (GB)? 1 GB = 8,000 Mbit.",
+   "answer": 15,
+   "tolerance": 0.1,
+   "unit": "GB",
+   "xp": 35,
+   "workingNote": "5 x 8 x 60 = 2,400 s; 2,400 x 50 / 8,000 = 15 GB.",
+   "reasoning": "Data volume = rate x time, with unit conversion.",
+   "tip": "Divide by 8 for bits to bytes.",
+   "mistake": "Forgetting bits versus bytes is a factor-of-8 error.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "moc-2-days",
+   "type": "numeric",
+   "title": "Recorder Full",
+   "prompt": "Imaging generates 20 GB per day and 15 GB is downlinked. Starting empty, in how many days is the 60 GB recorder full?",
+   "answer": 12,
+   "tolerance": 0.1,
+   "unit": "days",
+   "xp": 35,
+   "workingNote": "Backlog grows 5 GB per day; 60 / 5 = 12 days.",
+   "reasoning": "A small daily deficit fills the recorder.",
+   "tip": "Plan extra passes or reduce imaging.",
+   "mistake": "Looking only at one day hides the trend.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "moc-3-margin",
+   "type": "numeric",
+   "title": "Link Margin",
+   "prompt": "Received Eb/N0 is 13.5 dB and the required value is 10 dB. What is the link margin (dB)?",
+   "answer": 3.5,
+   "tolerance": 0.05,
+   "unit": "dB",
+   "xp": 30,
+   "workingNote": "13.5 - 10 = 3.5 dB.",
+   "reasoning": "Margin protects against fades and errors.",
+   "tip": "Many missions require at least 3 dB.",
+   "mistake": "Zero margin means any fade drops the link.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "moc-4-limit",
+   "type": "mcq",
+   "title": "Telemetry Limits",
+   "prompt": "A temperature crosses its yellow limit. What is the right first response?",
+   "options": [
+    "Acknowledge it, check the trend against the procedure, and escalate if it approaches the red limit",
+    "Ignore it until red",
+    "Immediately switch off the spacecraft",
+    "Change the limit to remove the alarm"
+   ],
+   "correctIndex": 0,
+   "xp": 40,
+   "reasoning": "Yellow limits are early warnings; follow the procedure.",
+   "tip": "Never silence an alarm by changing limits.",
+   "mistake": "Moving limits to hide alarms removes your safety net.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "moc-5-pass",
+   "type": "excel-upload",
+   "title": "Pass Data Table (Excel)",
+   "prompt": "Data in column D (GB) = duration (min) x 60 x rate (Mbit/s) / 8000.",
+   "xp": 55,
+   "template": {
+    "fileName": "Pass-Template.xlsx",
+    "sheetName": "Passes",
+    "headers": [
+     "Pass",
+     "Duration (min)",
+     "Rate (Mbit/s)",
+     "Data (GB)"
+    ],
+    "rows": [
+     [
+      "Pass 1",
+      "8",
+      "50",
+      ""
+     ],
+     [
+      "Pass 2",
+      "6",
+      "50",
+      ""
+     ],
+     [
+      "Pass 3",
+      "9",
+      "100",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "D2",
+     "expected": 3.0,
+     "tolerance": 0.02,
+     "label": "Pass 1"
+    },
+    {
+     "cell": "D3",
+     "expected": 2.25,
+     "tolerance": 0.02,
+     "label": "Pass 2"
+    },
+    {
+     "cell": "D4",
+     "expected": 6.75,
+     "tolerance": 0.02,
+     "label": "Pass 3"
+    }
+   ],
+   "reasoning": "A higher rate on a longer pass moves much more data.",
+   "tip": "Prioritise the longest, highest-rate passes.",
+   "mistake": "Using minutes instead of seconds gives a value 60 times too small.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "moc-6-handover",
+   "type": "text",
+   "title": "Shift Handover Note",
+   "prompt": "Write a 3-5 sentence shift handover note after a yellow temperature alert that returned to normal.",
+   "minLength": 100,
+   "xp": 50,
+   "modelAnswer": "At 14:20 UTC the battery temperature crossed its yellow limit during the third pass and returned to nominal within 20 minutes. I followed procedure MOC-TH-02, logged the event and checked the trend, which showed no further rise. The next shift should watch the same sensor on the next two passes and escalate to the thermal engineer if it exceeds 28 C. No commands were sent and no limits were changed.",
+   "reasoning": "A good handover states the event, the action, the status and the next watch items.",
+   "tip": "Event, action, status, watch.",
+   "mistake": "Vague handovers lose critical context.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Silenced Alarm",
+  "background": "An operator widened a limit to stop a repeating alarm. Days later the real fault developed and nobody noticed until the spacecraft entered safe mode.",
+  "client": "Satellite operator",
+  "budget": "Mission interruption",
+  "timeline": "One week",
+  "challenges": "Limit changed without review.",
+  "constraints": "Operator fatigue.",
+  "questions": [
+   "Why was the limit changed?",
+   "What process prevents this?",
+   "Who approves limit changes?"
+  ],
+  "solution": "Meridian requires change control and a second approval for any limit change.",
+  "lessonsLearned": "Fix the cause, not the alarm."
+ },
+ "quiz": [
+  {
+   "q": "Data volume equals:",
+   "options": [
+    "Rate / time",
+    "Power x time",
+    "Rate x time",
+    "Mass"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "A backlog grows when:",
+   "options": [
+    "Downlink is high",
+    "Generation exceeds downlink",
+    "No data",
+    "Passes are long"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "q": "Link margin is:",
+   "options": [
+    "Required minus received",
+    "Rate",
+    "Received minus required",
+    "Power"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Yellow limit means:",
+   "options": [
+    "Early warning",
+    "Failure",
+    "Normal",
+    "Ignore"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "A limit was silenced",
+    "Strong ops",
+    "Good plan",
+    "Extra pass"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "How would you reduce the backlog?",
+   "What would you do at a red limit?",
+   "What makes a good handover?"
+  ]
+ },
+ "certificate": {
+  "name": "Mission Operations Engineer — Passes, Data & Limits",
+  "nameAz": "Missiya Əməliyyatları Mühəndisi — Seanslar, Data və Limitlər",
+  "totalXp": 245
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "id": "spacecraft-thermal-engineer-orbitus",
+ "title": "Spacecraft Thermal Engineer",
+ "companyId": "orbitus-space",
+ "category": "Thermal Control",
+ "difficulty": "Intermediate",
+ "durationHours": 6,
+ "drawingTag": "THM-135",
+ "skills": [
+  "Radiative Equilibrium",
+  "Radiator Sizing",
+  "Thermal Coatings"
+ ],
+ "companyIntro": {
+  "name": "Orbitus Space Systems",
+  "country": "Luxembourg",
+  "founded": 2012,
+  "mission": "Build small and medium satellites that are simple to operate and honest about their margins.",
+  "culture": "Every number carries a margin and every margin has an owner. Reviews are for finding problems, not for approval.",
+  "projects": [
+   "Earth Observation Smallsat Series",
+   "Climate Monitoring Constellation",
+   "Inter-Satellite Link Demonstrator"
+  ]
+ },
+ "projectBackground": {
+  "name": "Earth Observation Smallsat — Thermal Design",
+  "client": "Terra Observa (customer)",
+  "location": "Luxembourg, remote",
+  "budget": "Thermal budget: 0.5 m2 radiator allowance",
+  "timeline": "Thermal review in two weeks",
+  "context": "Electronics must stay near room temperature in orbit, where heat can only leave by radiation. You choose coatings and size the radiator."
+ },
+ "manager": {
+  "name": "Dr. Anna Weiss",
+  "role": "Chief Engineer, Orbitus Space Systems",
+  "note": "In vacuum there is only radiation. Get the physics right, then add the margin."
+ },
+ "assignment": {
+  "title": "Design the thermal control",
+  "brief": "Calculate equilibrium temperature, compare coatings, size a radiator, compare coatings in Excel and write the thermal note."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Constants",
+   "type": "Reference",
+   "note": "Solar flux 1,361 W/m2; Stefan-Boltzmann constant 5.670374e-8 W/m2K4. Simplified sphere, Sun only (no Earth albedo or infrared)."
+  },
+  {
+   "id": "doc-2",
+   "name": "Electronics Heat",
+   "type": "Budget",
+   "note": "120 W to dissipate at 293 K."
+  },
+  {
+   "id": "doc-3",
+   "name": "Coating Data",
+   "type": "Table",
+   "note": "White paint (a 0.25, e 0.85); black paint (a 0.95, e 0.90); polished aluminium (a 0.20, e 0.05)."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "thm-1-teq",
+   "type": "numeric",
+   "title": "Equilibrium Temperature",
+   "prompt": "A sphere with absorptivity / emissivity = 1 in sunlight. What is its equilibrium temperature (K)? T = (S x (a/e) / (4 x sigma))^0.25.",
+   "answer": 278.3,
+   "tolerance": 1,
+   "unit": "K",
+   "xp": 35,
+   "workingNote": "(1,361 / (4 x 5.670374e-8))^0.25 = 278.3 K.",
+   "reasoning": "The 4 comes from surface area over cross-section for a sphere.",
+   "tip": "Convert to Celsius to sanity check: about 5 C.",
+   "mistake": "Forgetting the 4 gives a temperature that is far too high.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "thm-2-ratio",
+   "type": "numeric",
+   "title": "Effect of the Coating",
+   "prompt": "The same sphere has a/e = 0.6. What is the equilibrium temperature (K)?",
+   "answer": 245.0,
+   "tolerance": 1,
+   "unit": "K",
+   "xp": 35,
+   "workingNote": "278.3 x 0.6^0.25 = 245.0 K.",
+   "reasoning": "Lower a/e makes it colder.",
+   "tip": "Choose coatings to move temperature.",
+   "mistake": "Assuming colour does not matter ignores the main design tool.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "thm-3-area",
+   "type": "numeric",
+   "title": "Radiator Area",
+   "prompt": "Dissipate 120 W at 293 K with emissivity 0.85 into deep space (ignore environment). What area is needed (m2)? A = Q / (e x sigma x T^4).",
+   "answer": 0.338,
+   "tolerance": 0.01,
+   "unit": "m2",
+   "xp": 40,
+   "workingNote": "120 / (0.85 x 5.670374e-8 x 293^4) = 0.338 m2.",
+   "reasoning": "Radiative cooling scales with T to the fourth power.",
+   "tip": "Include margin for sunlight and view factors.",
+   "mistake": "Using Celsius instead of Kelvin breaks the calculation.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "thm-4-mli",
+   "type": "mcq",
+   "title": "Multi-Layer Insulation",
+   "prompt": "What is the main job of multi-layer insulation (MLI) on a spacecraft?",
+   "options": [
+    "To add structural strength",
+    "To reduce radiative heat exchange with the environment",
+    "To cool by conduction",
+    "To block radio waves"
+   ],
+   "correctIndex": 1,
+   "xp": 30,
+   "reasoning": "MLI layers reflect radiation and limit heat flow.",
+   "tip": "Use it where you want to isolate.",
+   "mistake": "MLI is not a heat sink.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "thm-5-coat",
+   "type": "excel-upload",
+   "title": "Coating Comparison (Excel)",
+   "prompt": "Equilibrium temperature in column D (K) = (B / C x 1361 / (4 x 5.670374E-8))^0.25.",
+   "xp": 55,
+   "template": {
+    "fileName": "Coating-Template.xlsx",
+    "sheetName": "Coatings",
+    "headers": [
+     "Coating",
+     "Absorptivity",
+     "Emissivity",
+     "Temperature (K)"
+    ],
+    "rows": [
+     [
+      "White paint",
+      "0.25",
+      "0.85",
+      ""
+     ],
+     [
+      "Black paint",
+      "0.95",
+      "0.9",
+      ""
+     ],
+     [
+      "Polished aluminium",
+      "0.2",
+      "0.05",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "D2",
+     "expected": 205.0,
+     "tolerance": 1,
+     "label": "White paint"
+    },
+    {
+     "cell": "D3",
+     "expected": 282.1,
+     "tolerance": 1,
+     "label": "Black paint"
+    },
+    {
+     "cell": "D4",
+     "expected": 393.6,
+     "tolerance": 1,
+     "label": "Polished aluminium"
+    }
+   ],
+   "reasoning": "Polished aluminium is far hotter than white paint in sunlight.",
+   "tip": "Pair low absorptivity with high emissivity for radiators.",
+   "mistake": "Choosing by appearance misses the a/e ratio.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "thm-6-note",
+   "type": "text",
+   "title": "Thermal Note",
+   "prompt": "Write a 3-5 sentence thermal note recommending a coating for the radiator.",
+   "minLength": 110,
+   "xp": 55,
+   "modelAnswer": "For the radiator I recommend white paint, which has a low absorptivity of 0.25 and a high emissivity of 0.85. In the simplified bare-sphere sunlit case it settles near 205 K, far cooler than black paint (about 281 K) or polished aluminium (about 394 K). The 120 W of electronics needs roughly 0.34 m2 of radiator at 293 K before margin, so I will request the full 0.5 m2 allowance. Albedo, Earth infrared and eclipse cases still need to be analysed before the review.",
+   "reasoning": "A good note names the choice, the physics, the area and the remaining analysis.",
+   "tip": "Choice, reason, area, next.",
+   "mistake": "Choosing a coating without the numbers is guesswork.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Cold Battery",
+  "background": "A satellite battery fell below its safe temperature during eclipse because heater power had not been sized for the cold case.",
+  "client": "Satellite operator",
+  "budget": "Lost battery capacity",
+  "timeline": "Early operations",
+  "challenges": "Only the hot case was analysed.",
+  "constraints": "Late design change.",
+  "questions": [
+   "Why was the cold case missed?",
+   "How would you size heaters?",
+   "What telemetry should you watch?"
+  ],
+  "solution": "Orbitus requires hot and cold cases for every component before design review.",
+  "lessonsLearned": "Analyse the cold case as seriously as the hot."
+ },
+ "quiz": [
+  {
+   "q": "In space, heat leaves by:",
+   "options": [
+    "Conduction to air",
+    "Wind",
+    "Rain",
+    "Radiation"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "Lower a/e makes it:",
+   "options": [
+    "Hotter",
+    "Heavier",
+    "Colder",
+    "Faster"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Radiator area scales with:",
+   "options": [
+    "Heat x T",
+    "Heat / (e x T^4)",
+    "Mass",
+    "Colour"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "q": "MLI is used to:",
+   "options": [
+    "Cool",
+    "Power",
+    "Reduce radiative exchange",
+    "Steer"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "Cold case was ignored",
+    "Hot case",
+    "Strong heaters",
+    "Good orbit"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "Which case would you analyse first, hot or cold?",
+   "How do you choose between paint and polished metal?",
+   "What could go wrong with a heater?"
+  ]
+ },
+ "certificate": {
+  "name": "Spacecraft Thermal Engineer — Radiation & Coatings",
+  "nameAz": "Kosmik Aparat Termal Mühəndisi — Şüalanma və Örtüklər",
+  "totalXp": 250
+ }
+}

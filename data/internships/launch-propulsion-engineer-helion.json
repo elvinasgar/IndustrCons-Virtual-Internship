@@ -1,0 +1,273 @@
+{
+ "id": "launch-propulsion-engineer-helion",
+ "title": "Launch Propulsion Engineer",
+ "companyId": "helion-launch",
+ "category": "Launch Vehicles",
+ "difficulty": "Intermediate",
+ "durationHours": 7,
+ "drawingTag": "LPE-134",
+ "skills": [
+  "Rocket Equation",
+  "Thrust-to-Weight",
+  "Staging"
+ ],
+ "companyIntro": {
+  "name": "Helion Launch Services",
+  "country": "France",
+  "founded": 2015,
+  "mission": "Lift small satellites to orbit reliably and often.",
+  "culture": "Margins, tests and the launch rehearsal. Nobody is embarrassed by a delay, everybody is by a skipped check.",
+  "projects": [
+   "Light Launcher Stage 2",
+   "Reusable First Stage Study",
+   "Rideshare Dispenser"
+  ]
+ },
+ "projectBackground": {
+  "name": "Light Launcher Stage 2 — Performance Check",
+  "client": "Helion Launch Services (internal)",
+  "location": "Toulouse, on-site",
+  "budget": "Development budget: 8 million",
+  "timeline": "Design review in two weeks",
+  "context": "The proposed two-stage rocket must reach orbit. Management wants to know if it can, and by what margin."
+ },
+ "manager": {
+  "name": "Camille Laurent",
+  "role": "Chief Propulsion Engineer, Helion Launch Services",
+  "note": "Rockets are mostly propellant. Respect the rocket equation and keep your units straight."
+ },
+ "assignment": {
+  "title": "Check whether the rocket can reach orbit",
+  "brief": "Calculate delta-v from the rocket equation, thrust-to-weight, the mass ratio needed for orbit, evaluate staging, build a stage table in Excel and write the verdict."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Stage Data",
+   "type": "Table",
+   "note": "Stage 1: Isp 280 s, 120,000 kg to 30,000 kg. Stage 2: Isp 340 s, 25,000 kg to 6,000 kg."
+  },
+  {
+   "id": "doc-2",
+   "name": "Engine Data",
+   "type": "Datasheet",
+   "note": "Liftoff thrust 1,500 kN with a vehicle mass of 100,000 kg (sample case)."
+  },
+  {
+   "id": "doc-3",
+   "name": "Mission Requirement",
+   "type": "Requirement",
+   "note": "About 9,400 m/s delta-v to low Earth orbit including losses."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "lpe-1-dv",
+   "type": "numeric",
+   "title": "Delta-v of One Stage",
+   "prompt": "Isp 300 s, start mass 100,000 kg, end mass 20,000 kg. What is the delta-v (m/s)? Use dv = Isp x 9.80665 x ln(m0 / mf).",
+   "answer": 4735,
+   "tolerance": 5,
+   "unit": "m/s",
+   "xp": 35,
+   "workingNote": "300 x 9.80665 x ln(5) = 4,735 m/s.",
+   "reasoning": "The rocket equation links propellant fraction to velocity.",
+   "tip": "Use natural log, not log10.",
+   "mistake": "Using log10 understates delta-v by a factor of 2.3.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "lpe-2-twr",
+   "type": "numeric",
+   "title": "Thrust-to-Weight",
+   "prompt": "Thrust 1,500 kN, mass 100,000 kg, g = 9.80665 m/s2. What is the thrust-to-weight ratio at liftoff?",
+   "answer": 1.53,
+   "tolerance": 0.01,
+   "unit": "ratio",
+   "xp": 30,
+   "workingNote": "1,500,000 / (100,000 x 9.80665) = 1.53.",
+   "reasoning": "Above 1 the rocket can leave the pad.",
+   "tip": "Typical liftoff values are about 1.2 to 1.6.",
+   "mistake": "Forgetting to convert kN to N gives a value of 0.00153.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "lpe-3-mr",
+   "type": "numeric",
+   "title": "Mass Ratio for Orbit",
+   "prompt": "With Isp 300 s, what mass ratio (m0 / mf) gives 9,400 m/s in a single stage?",
+   "answer": 24.4,
+   "tolerance": 0.1,
+   "unit": "ratio",
+   "xp": 40,
+   "workingNote": "exp(9,400 / (300 x 9.80665)) = 24.4.",
+   "reasoning": "A ratio of 24 means 96% of the rocket would be propellant: impractical for one stage.",
+   "tip": "Compare with realistic structural fractions.",
+   "mistake": "Assuming a single stage is feasible ignores structure mass.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "lpe-4-stage",
+   "type": "mcq",
+   "title": "Why Staging?",
+   "prompt": "Why do orbital rockets use stages?",
+   "options": [
+    "Dropping empty tanks and engines lets the remaining stage reach higher velocity",
+    "It makes the rocket cheaper to paint",
+    "It reduces gravity",
+    "Stages are required by law"
+   ],
+   "correctIndex": 0,
+   "xp": 30,
+   "reasoning": "Shedding dead mass improves the mass ratio of what remains.",
+   "tip": "Think in terms of useful mass.",
+   "mistake": "Stages add complexity; they are used because the physics requires them.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "lpe-5-stages",
+   "type": "excel-upload",
+   "title": "Stage Delta-v (Excel)",
+   "prompt": "Delta-v in column E = Isp x 9.80665 x LN(start mass / end mass).",
+   "xp": 55,
+   "template": {
+    "fileName": "Stages-Template.xlsx",
+    "sheetName": "Stages",
+    "headers": [
+     "Stage",
+     "Isp (s)",
+     "Start mass (kg)",
+     "End mass (kg)",
+     "Delta-v (m/s)"
+    ],
+    "rows": [
+     [
+      "Stage 1",
+      "280",
+      "120000",
+      "30000",
+      ""
+     ],
+     [
+      "Stage 2",
+      "340",
+      "25000",
+      "6000",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "E2",
+     "expected": 3807,
+     "tolerance": 5,
+     "label": "Stage 1"
+    },
+    {
+     "cell": "E3",
+     "expected": 4758,
+     "tolerance": 5,
+     "label": "Stage 2"
+    }
+   ],
+   "reasoning": "The two stages total about 8,565 m/s.",
+   "tip": "Add the stages to get the total.",
+   "mistake": "Adding masses instead of delta-v is a classic mistake.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "lpe-6-verdict",
+   "type": "text",
+   "title": "Design Verdict",
+   "prompt": "Write a 3-5 sentence verdict for management on whether the two-stage design reaches orbit (requirement 9,400 m/s).",
+   "minLength": 120,
+   "xp": 60,
+   "modelAnswer": "The two stages provide about 3,807 and 4,758 m/s, a total of roughly 8,565 m/s, which is about 835 m/s short of the 9,400 m/s needed. The design therefore does not reach orbit as proposed. Options are a higher-Isp upper stage, a lower structural mass fraction, or a smaller payload. I recommend revisiting stage 1 propellant mass first and re-running the performance analysis before the design review.",
+   "reasoning": "A good verdict states the number, the gap, the options and a recommendation.",
+   "tip": "Result, gap, options, next.",
+   "mistake": "Reporting only the total hides how far the design is from the target.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Short Stage",
+  "background": "A small launcher reached orbit in simulation with ideal assumptions but fell short in flight because gravity and drag losses were not included.",
+  "client": "Launch company",
+  "budget": "Lost payload",
+  "timeline": "Maiden flight",
+  "challenges": "Ideal delta-v used for sizing.",
+  "constraints": "Optimistic assumptions.",
+  "questions": [
+   "Why did simulation succeed?",
+   "What losses were missing?",
+   "How much margin is wise?"
+  ],
+  "solution": "Helion now sizes vehicles for requirement plus losses plus a margin.",
+  "lessonsLearned": "Include losses and margin."
+ },
+ "quiz": [
+  {
+   "q": "Rocket equation uses:",
+   "options": [
+    "Square root",
+    "Base-10 log",
+    "Natural logarithm of mass ratio",
+    "Thrust only"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "TWR above 1 means:",
+   "options": [
+    "It cannot",
+    "It orbits",
+    "It can lift off",
+    "It is heavy"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Staging helps because:",
+   "options": [
+    "It is cheaper",
+    "Gravity falls",
+    "It looks good",
+    "Dead mass is dropped"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "Isp is:",
+   "options": [
+    "Efficiency of the engine",
+    "Mass",
+    "Thrust",
+    "Price"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "Losses were not included",
+    "Weather",
+    "Strong engine",
+    "Light payload"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "What would you change first to reach orbit?",
+   "Why is margin important in launch vehicles?",
+   "How would you explain Isp to a manager?"
+  ]
+ },
+ "certificate": {
+  "name": "Launch Propulsion Engineer — Rocket Equation & Staging",
+  "nameAz": "Buraxılış Mühərriki Mühəndisi — Raket Tənliyi və Pillələmə",
+  "totalXp": 250
+ }
+}

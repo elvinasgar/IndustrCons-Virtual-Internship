@@ -1,0 +1,304 @@
+{
+ "id": "satellite-systems-engineer-orbitus",
+ "title": "Satellite Systems Engineer",
+ "companyId": "orbitus-space",
+ "category": "Space Systems",
+ "difficulty": "Intermediate",
+ "durationHours": 7,
+ "drawingTag": "SAT-132",
+ "skills": [
+  "Mass & Power Budgets",
+  "Design Reviews",
+  "Requirements Verification"
+ ],
+ "companyIntro": {
+  "name": "Orbitus Space Systems",
+  "country": "Luxembourg",
+  "founded": 2012,
+  "mission": "Build small and medium satellites that are simple to operate and honest about their margins.",
+  "culture": "Every number carries a margin and every margin has an owner. Reviews are for finding problems, not for approval.",
+  "projects": [
+   "Earth Observation Smallsat Series",
+   "Climate Monitoring Constellation",
+   "Inter-Satellite Link Demonstrator"
+  ]
+ },
+ "projectBackground": {
+  "name": "Earth Observation Smallsat — Preliminary Design",
+  "client": "Terra Observa (customer)",
+  "location": "Luxembourg, remote",
+  "budget": "Launch mass limit: 300 kg",
+  "timeline": "Preliminary design review in three weeks",
+  "context": "The design is heavier than the launch limit once margins are added. As systems engineer you must show the numbers and propose a fix."
+ },
+ "manager": {
+  "name": "Dr. Anna Weiss",
+  "role": "Chief Engineer, Orbitus Space Systems",
+  "note": "Margins are not padding, they are how we survive surprises. Show me the budget and who owns each number."
+ },
+ "assignment": {
+  "title": "Close the budgets",
+  "brief": "Compute launch mass with margin and the power budget, identify the right review, list verification methods, build the mass budget in Excel and write the trade-off memo."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Mass Estimate",
+   "type": "Budget",
+   "note": "Bus 180 kg, payload 65 kg, propellant 22 kg. Policy: 20% margin on dry mass (bus + payload)."
+  },
+  {
+   "id": "doc-2",
+   "name": "Power Loads",
+   "type": "Budget",
+   "note": "Payload 40 W, avionics 25 W, comms 30 W, attitude control 20 W, thermal 15 W. Policy: 25% margin."
+  },
+  {
+   "id": "doc-3",
+   "name": "Launch Contract",
+   "type": "Contract",
+   "note": "Maximum launch mass 300 kg."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "sat-1-mass",
+   "type": "numeric",
+   "title": "Launch Mass with Margin",
+   "prompt": "Dry mass is bus 180 kg + payload 65 kg, with 20% margin on dry mass. Propellant is 22 kg with no margin. What is the launch mass (kg)?",
+   "answer": 316,
+   "tolerance": 0.5,
+   "unit": "kg",
+   "xp": 35,
+   "workingNote": "245 x 1.2 = 294; 294 + 22 = 316.",
+   "reasoning": "Margin is applied to uncertain dry mass; propellant is measured.",
+   "tip": "Compare against the launch limit immediately.",
+   "mistake": "Applying margin to propellant too, or not at all, gives the wrong total.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "sat-2-power",
+   "type": "numeric",
+   "title": "Power Budget with Margin",
+   "prompt": "Loads total 40 + 25 + 30 + 20 + 15 W. Add a 25% margin. What power must the system support (W)?",
+   "answer": 162.5,
+   "tolerance": 0.5,
+   "unit": "W",
+   "xp": 30,
+   "workingNote": "130 x 1.25 = 162.5.",
+   "reasoning": "Power margin covers growth and unmodelled loads.",
+   "tip": "Use average and peak numbers separately.",
+   "mistake": "Forgetting margin hides a shortfall until integration.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "sat-3-cdr",
+   "type": "mcq",
+   "title": "Design Review",
+   "prompt": "Which review is the milestone for completing the final (detailed) design before fabrication is fully committed?",
+   "options": [
+    "Critical Design Review (CDR)",
+    "Mission Concept Review (MCR)",
+    "System Requirements Review (SRR)",
+    "Flight Readiness Review (FRR)"
+   ],
+   "correctIndex": 0,
+   "xp": 30,
+   "reasoning": "CDR confirms the detailed design is mature enough to build.",
+   "tip": "Know what each review decides.",
+   "mistake": "Mixing up reviews means decisions are taken at the wrong time.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "sat-4-ver",
+   "type": "multiselect",
+   "title": "Verification Methods",
+   "prompt": "Select the four standard ways to verify a requirement.",
+   "options": [
+    "Demonstration",
+    "Assumption",
+    "Test",
+    "Inspection",
+    "Analysis",
+    "Opinion"
+   ],
+   "correctIndices": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "xp": 35,
+   "reasoning": "Each requirement is closed by test, analysis, inspection or demonstration.",
+   "tip": "Pick the cheapest method that gives real evidence.",
+   "mistake": "Opinions and assumptions are not evidence.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "sat-5-massbud",
+   "type": "excel-upload",
+   "title": "Mass Budget (Excel)",
+   "prompt": "Mass with margin in column D = mass x (1 + margin% / 100).",
+   "xp": 55,
+   "template": {
+    "fileName": "MassBudget-Template.xlsx",
+    "sheetName": "Mass",
+    "headers": [
+     "Subsystem",
+     "Mass (kg)",
+     "Margin %",
+     "Mass with margin (kg)"
+    ],
+    "rows": [
+     [
+      "Structure",
+      "60",
+      "15",
+      ""
+     ],
+     [
+      "Power",
+      "45",
+      "10",
+      ""
+     ],
+     [
+      "Payload",
+      "65",
+      "20",
+      ""
+     ],
+     [
+      "Avionics",
+      "20",
+      "5",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "D2",
+     "expected": 69,
+     "tolerance": 0.05,
+     "label": "Structure"
+    },
+    {
+     "cell": "D3",
+     "expected": 49.5,
+     "tolerance": 0.05,
+     "label": "Power"
+    },
+    {
+     "cell": "D4",
+     "expected": 78,
+     "tolerance": 0.05,
+     "label": "Payload"
+    },
+    {
+     "cell": "D5",
+     "expected": 21,
+     "tolerance": 0.05,
+     "label": "Avionics"
+    }
+   ],
+   "reasoning": "Margin depends on maturity: new designs get more.",
+   "tip": "Tie each margin to a maturity level.",
+   "mistake": "One flat margin for every item ignores design maturity.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "sat-6-memo",
+   "type": "text",
+   "title": "Trade-off Memo",
+   "prompt": "Write a 3-5 sentence memo to the project manager on the 16 kg mass overrun (316 kg against 300 kg).",
+   "minLength": 120,
+   "xp": 60,
+   "modelAnswer": "The satellite reaches 316 kg once the 20% dry-mass margin is applied, which is 16 kg over the 300 kg launch limit. Options are reducing propellant, replacing the heaviest structural panel with a lighter one, or requesting a higher limit from the launch provider. I recommend a structure redesign first, because cutting propellant reduces mission life, and asking the provider as a fallback. I will report the new mass budget at the preliminary design review.",
+   "reasoning": "A good memo states the number, the options, a recommendation and the next milestone.",
+   "tip": "Number, options, choice, next step.",
+   "mistake": "Hiding the overrun delays the fix.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Margin That Disappeared",
+  "background": "A satellite team lowered its mass margin from 20% to 5% to fit a launcher. Late design growth consumed it and the spacecraft needed an unplanned redesign.",
+  "client": "Satellite operator",
+  "budget": "Six months of delay",
+  "timeline": "Integration phase",
+  "challenges": "Margin was reduced to hide an overrun.",
+  "constraints": "Launcher change late in the programme.",
+  "questions": [
+   "Why was margin cut?",
+   "What should have been done instead?",
+   "Who should approve a margin change?"
+  ],
+  "solution": "Orbitus now treats margin reductions as formal change requests reviewed at each milestone.",
+  "lessonsLearned": "Margin is a decision, not an accident."
+ },
+ "quiz": [
+  {
+   "q": "Mass margin applies to:",
+   "options": [
+    "Uncertain dry mass",
+    "Propellant only",
+    "Nothing",
+    "Launch fees"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "CDR confirms:",
+   "options": [
+    "Launch readiness",
+    "Mission idea",
+    "Funding",
+    "Detailed design maturity"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "Verification methods are:",
+   "options": [
+    "Test, analysis, inspection, demonstration",
+    "Opinion only",
+    "Guess",
+    "Rumour"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "Power margin covers:",
+   "options": [
+    "Profit",
+    "Growth and unknown loads",
+    "Tax",
+    "Staff"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "Margin was cut to hide an overrun",
+    "Too much margin",
+    "Good tests",
+    "Early launch"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "Which budget would you trust least this early?",
+   "How do you say no to a late change?",
+   "What would you cut first and why?"
+  ]
+ },
+ "certificate": {
+  "name": "Satellite Systems Engineer — Budgets & Design Reviews",
+  "nameAz": "Peyk Sistemləri Mühəndisi — Büdcələr və Dizayn Nəzərdən Keçirmələri",
+  "totalXp": 245
+ }
+}

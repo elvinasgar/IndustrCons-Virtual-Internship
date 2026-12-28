@@ -1,0 +1,283 @@
+{
+ "id": "earth-observation-payload-analyst-terra",
+ "title": "Earth Observation Payload Analyst",
+ "companyId": "terra-observa",
+ "category": "Earth Observation",
+ "difficulty": "Intermediate",
+ "durationHours": 6,
+ "drawingTag": "EOP-139",
+ "skills": [
+  "Ground Sample Distance",
+  "Swath & Coverage",
+  "Data Rate"
+ ],
+ "companyIntro": {
+  "name": "Terra Observa",
+  "country": "Norway",
+  "founded": 2017,
+  "mission": "Turn pixels from orbit into decisions on land, sea and ice.",
+  "culture": "A pixel is only useful if it arrives on time and means something to the customer.",
+  "projects": [
+   "Arctic Ice Monitoring",
+   "Coastal Water Quality",
+   "Agricultural Insight"
+  ]
+ },
+ "projectBackground": {
+  "name": "Arctic Ice Monitoring — Instrument Trade",
+  "client": "Terra Observa (internal)",
+  "location": "Tromso, remote",
+  "budget": "Payload budget: 1 Gbit/s raw",
+  "timeline": "Instrument decision in two weeks",
+  "context": "The customer wants sharper images. Sharper means more data. You test the trade-off."
+ },
+ "manager": {
+  "name": "Ingrid Hagen",
+  "role": "Head of Payloads, Terra Observa",
+  "note": "Resolution, coverage and data rate pull against each other. Show me the number that decides it."
+ },
+ "assignment": {
+  "title": "Trade resolution against data",
+  "brief": "Calculate GSD, swath and raw data rate, compression, compare sensors in Excel and write a memo for the customer."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Camera Data",
+   "type": "Datasheet",
+   "note": "Altitude 550 km; pixel pitch 5 micrometres; focal length 2.75 m; 12,000 pixels across; 12 bits per pixel."
+  },
+  {
+   "id": "doc-2",
+   "name": "Orbit Data",
+   "type": "Report",
+   "note": "Ground speed about 6.99 km/s."
+  },
+  {
+   "id": "doc-3",
+   "name": "Customer Request",
+   "type": "Request",
+   "note": "Better than 1 m resolution over a 12 km swath."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "eop-1-gsd",
+   "type": "numeric",
+   "title": "Ground Sample Distance",
+   "prompt": "GSD = altitude x pixel pitch / focal length. With 550 km, 5 micrometres and 2.75 m, what is the GSD (m)?",
+   "answer": 1.0,
+   "tolerance": 0.01,
+   "unit": "m",
+   "xp": 35,
+   "workingNote": "550,000 x 5e-6 / 2.75 = 1.0 m.",
+   "reasoning": "GSD is the size of one pixel on the ground.",
+   "tip": "Keep all units in metres.",
+   "mistake": "Mixing micrometres and millimetres gives a huge error.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eop-2-swath",
+   "type": "numeric",
+   "title": "Swath Width",
+   "prompt": "With 12,000 pixels across and a GSD of 1.0 m, what is the swath width (km)?",
+   "answer": 12,
+   "tolerance": 0.05,
+   "unit": "km",
+   "xp": 30,
+   "workingNote": "12,000 x 1.0 m = 12 km.",
+   "reasoning": "Swath is how wide a strip the camera images.",
+   "tip": "Wider swath means faster coverage.",
+   "mistake": "Forgetting pixel count gives the wrong width.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eop-3-rate",
+   "type": "numeric",
+   "title": "Raw Data Rate",
+   "prompt": "Ground speed 6.99 km/s and GSD 1.0 m give 6,990 lines per second of 12,000 pixels at 12 bits. What is the raw data rate (Gbit/s)?",
+   "answer": 1.006,
+   "tolerance": 0.02,
+   "unit": "Gbit/s",
+   "xp": 40,
+   "workingNote": "6,990 x 12,000 x 12 = 1.0e9 bit/s = 1.006 Gbit/s.",
+   "reasoning": "Data rate scales with swath, speed and bit depth.",
+   "tip": "Compare with the 1 Gbit/s budget.",
+   "mistake": "Ignoring bit depth underestimates the rate.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eop-4-comp",
+   "type": "numeric",
+   "title": "After Compression",
+   "prompt": "With 3:1 lossless compression, what is the data rate (Gbit/s)?",
+   "answer": 0.335,
+   "tolerance": 0.01,
+   "unit": "Gbit/s",
+   "xp": 30,
+   "workingNote": "1.006 / 3 = 0.335 Gbit/s.",
+   "reasoning": "Compression lowers downlink needs.",
+   "tip": "Check compression ratio on real imagery.",
+   "mistake": "Assuming a fixed ratio for all scenes is risky.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eop-5-sensor",
+   "type": "excel-upload",
+   "title": "Sensor Comparison (Excel)",
+   "prompt": "GSD in column E (m) = altitude (km) x 1000 x pitch (micrometres) x 1E-6 / focal length (m).",
+   "xp": 55,
+   "template": {
+    "fileName": "Sensor-Template.xlsx",
+    "sheetName": "Sensors",
+    "headers": [
+     "Option",
+     "Altitude (km)",
+     "Pitch (um)",
+     "Focal length (m)",
+     "GSD (m)"
+    ],
+    "rows": [
+     [
+      "A",
+      "550",
+      "5",
+      "2.75",
+      ""
+     ],
+     [
+      "B",
+      "500",
+      "5",
+      "5.0",
+      ""
+     ],
+     [
+      "C",
+      "700",
+      "10",
+      "2.0",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "E2",
+     "expected": 1.0,
+     "tolerance": 0.01,
+     "label": "Option A"
+    },
+    {
+     "cell": "E3",
+     "expected": 0.5,
+     "tolerance": 0.01,
+     "label": "Option B"
+    },
+    {
+     "cell": "E4",
+     "expected": 3.5,
+     "tolerance": 0.01,
+     "label": "Option C"
+    }
+   ],
+   "reasoning": "Option B is sharpest but needs the longest focal length.",
+   "tip": "Check mass and size of the optics.",
+   "mistake": "Choosing by resolution alone ignores the instrument size.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "eop-6-memo",
+   "type": "text",
+   "title": "Customer Memo",
+   "prompt": "Write a 3-5 sentence memo to the customer on the resolution request.",
+   "minLength": 110,
+   "xp": 55,
+   "modelAnswer": "The proposed camera delivers 1.0 m resolution over a 12 km swath, which meets your request. It generates about 1.0 Gbit/s raw, or 0.34 Gbit/s with 3:1 compression, which fits the downlink budget. Going to 0.5 m resolution would double the data rate per axis and require a longer focal length, increasing mass and cost. I recommend starting with 1.0 m and reviewing the science value of finer detail before committing.",
+   "reasoning": "A good memo meets the request, shows the cost of more and recommends a path.",
+   "tip": "Meets, cost, recommend.",
+   "mistake": "Promising resolution without data and mass numbers misleads.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Unusable Data",
+  "background": "An imager produced stunning pictures but the downlink could only send a tenth of them. Customers received old, sparse data.",
+  "client": "Imaging operator",
+  "budget": "Unhappy customers",
+  "timeline": "First year",
+  "challenges": "Data rate was not budgeted.",
+  "constraints": "Late camera upgrade.",
+  "questions": [
+   "Why was the data stuck?",
+   "What trade-offs were missed?",
+   "How would you fix it?"
+  ],
+  "solution": "Terra Observa now budgets resolution, swath and downlink together at the start.",
+  "lessonsLearned": "Budget the data path end to end."
+ },
+ "quiz": [
+  {
+   "q": "GSD is:",
+   "options": [
+    "Orbit time",
+    "Mass",
+    "Power",
+    "Pixel size on the ground"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "Swath is:",
+   "options": [
+    "Speed",
+    "Width imaged",
+    "Colour",
+    "Cost"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "q": "Data rate grows with:",
+   "options": [
+    "Only price",
+    "Weather",
+    "Swath, speed and bits",
+    "Mass"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Compression:",
+   "options": [
+    "Adds data",
+    "Adds mass",
+    "Cools",
+    "Cuts data volume"
+   ],
+   "correctIndex": 3
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "Downlink was not budgeted",
+    "Strong camera",
+    "Small data",
+    "Extra passes"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "Would you choose finer resolution or wider swath?",
+   "What limits your downlink?",
+   "How would you test compression?"
+  ]
+ },
+ "certificate": {
+  "name": "Earth Observation Payload Analyst — Resolution & Data",
+  "nameAz": "Yer Müşahidə Yükü Analitiki — Ayırdetmə və Data",
+  "totalXp": 245
+ }
+}
