@@ -692,6 +692,29 @@
     "gis-specialist-terra",
     "oil-gas-process-engineer-hartmann"
    ]
+  },
+  {
+   "id": "space",
+   "icon": "🚀",
+   "name": {
+    "en": "Space & Satellites",
+    "az": "Kosmos və Peyklər"
+   },
+   "desc": {
+    "en": "Design, launch and operate satellites. Strong physics and systems thinking; many roles accept engineers from adjacent fields.",
+    "az": "Peykləri layihələndirin, buraxın və idarə edin. Güclü fizika və sistem düşüncəsi tələb olunur; bir çox rola qonşu sahələrdən mühəndislər də qəbul olunur."
+   },
+   "tracks": [
+    "satellite-systems-engineer-orbitus",
+    "orbital-mechanics-analyst-meridian",
+    "launch-propulsion-engineer-helion",
+    "spacecraft-thermal-engineer-orbitus",
+    "spacecraft-power-engineer-orbitus",
+    "gnc-engineer-orbitus",
+    "mission-operations-engineer-meridian",
+    "earth-observation-payload-analyst-terra",
+    "space-safety-conjunction-analyst-meridian"
+   ]
   }
  ],
  "quiz": [
