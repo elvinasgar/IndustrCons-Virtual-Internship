@@ -1,0 +1,282 @@
+{
+ "id": "astronaut-readiness-mission-skills-zenith",
+ "title": "Astronaut Readiness: Mission Skills",
+ "companyId": "zenith-crew",
+ "category": "Human Spaceflight",
+ "difficulty": "Beginner",
+ "durationHours": 6,
+ "drawingTag": "AST-141",
+ "skills": [
+  "Life Support Planning",
+  "EVA Planning",
+  "Crew Teamwork"
+ ],
+ "companyIntro": {
+  "name": "Zenith Crew Training Centre",
+  "country": "Germany",
+  "founded": 2010,
+  "mission": "Prepare people to live, work and decide well in space.",
+  "culture": "Checklists, calm voices and honest debriefs. Teamwork is trained as hard as technique.",
+  "projects": [
+   "Station Crew Preparation",
+   "Lunar Surface Analogue Training",
+   "Spacewalk Procedures Course"
+  ]
+ },
+ "projectBackground": {
+  "name": "Station Crew Preparation — Training Exercise",
+  "client": "Zenith Crew Training Centre (exercise)",
+  "location": "Cologne, on-site",
+  "budget": "Exercise only: parameters are training assumptions",
+  "timeline": "Training week",
+  "context": "You are a trainee in a crew-preparation exercise. Every number you need is given in the task, as a training assumption, not as official agency data."
+ },
+ "manager": {
+  "name": "Dr. Katarina Voss",
+  "role": "Lead Instructor, Zenith Crew Training Centre",
+  "note": "In space, small errors repeat every day. Plan with margin, speak clearly and debrief honestly."
+ },
+ "assignment": {
+  "title": "Plan like a crew member",
+  "brief": "Plan oxygen supply, check a spacewalk margin, work out communication delay, choose good crew behaviour, complete a consumables table and write a debrief."
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Crew Plan",
+   "type": "Plan",
+   "note": "4 crew for 30 days; oxygen use assumed 0.84 kg per person per day (training assumption)."
+  },
+  {
+   "id": "doc-2",
+   "name": "EVA Plan",
+   "type": "Plan",
+   "note": "Planned spacewalk 6.5 hours; suit consumables for 8.0 hours; policy: at least 60 minutes margin."
+  },
+  {
+   "id": "doc-3",
+   "name": "Lunar Mission Note",
+   "type": "Note",
+   "note": "Earth to Moon distance about 384,400 km; speed of light 299,792 km/s."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "ast-1-o2",
+   "type": "numeric",
+   "title": "Oxygen for the Crew",
+   "prompt": "4 crew, 30 days, 0.84 kg of oxygen per person per day (training assumption). How much oxygen is needed (kg)?",
+   "answer": 100.8,
+   "tolerance": 0.2,
+   "unit": "kg",
+   "xp": 30,
+   "workingNote": "4 x 30 x 0.84 = 100.8 kg.",
+   "reasoning": "Consumables scale with crew size, days and rate.",
+   "tip": "Add a margin on top for leaks and contingencies.",
+   "mistake": "Forgetting crew size or days gives the wrong total.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ast-2-eva",
+   "type": "numeric",
+   "title": "Spacewalk Margin",
+   "prompt": "Planned EVA 6.5 hours and consumables last 8.0 hours. What is the time margin in minutes?",
+   "answer": 90,
+   "tolerance": 1,
+   "unit": "min",
+   "xp": 30,
+   "workingNote": "8.0 - 6.5 = 1.5 hours = 90 minutes.",
+   "reasoning": "Margin is the buffer if something takes longer.",
+   "tip": "Compare with the 60-minute policy.",
+   "mistake": "Mixing hours and minutes is a common slip.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ast-3-delay",
+   "type": "numeric",
+   "title": "Communication Delay",
+   "prompt": "Earth to Moon is 384,400 km and light travels 299,792 km/s. What is the round-trip signal time (seconds)?",
+   "answer": 2.56,
+   "tolerance": 0.02,
+   "unit": "s",
+   "xp": 35,
+   "workingNote": "384,400 / 299,792 = 1.28 s one way; x 2 = 2.56 s.",
+   "reasoning": "Delay changes how you talk to mission control.",
+   "tip": "Ask questions in full and wait for the answer.",
+   "mistake": "Counting only one way halves the delay.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ast-4-team",
+   "type": "mcq",
+   "title": "Crew Behaviour",
+   "prompt": "During a task, a crewmate repeats an instruction you did not hear clearly. What is the best response?",
+   "options": [
+    "Nod and continue to avoid delay",
+    "Assume you understood the gist",
+    "Confirm back what you heard and ask for clarification if unsure",
+    "Wait until someone else asks"
+   ],
+   "correctIndex": 2,
+   "xp": 35,
+   "reasoning": "Closed-loop communication prevents misunderstandings.",
+   "tip": "Read back critical instructions.",
+   "mistake": "Silent assumptions cause errors in procedures.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ast-5-cons",
+   "type": "excel-upload",
+   "title": "Consumables Table (Excel)",
+   "prompt": "Total oxygen in column D (kg) = crew x days x kg per person per day.",
+   "xp": 55,
+   "template": {
+    "fileName": "Consumables-Template.xlsx",
+    "sheetName": "Consumables",
+    "headers": [
+     "Crew",
+     "Days",
+     "O2 per person per day (kg)",
+     "Total O2 (kg)"
+    ],
+    "rows": [
+     [
+      "4",
+      "30",
+      "0.84",
+      ""
+     ],
+     [
+      "6",
+      "45",
+      "0.84",
+      ""
+     ],
+     [
+      "3",
+      "10",
+      "0.84",
+      ""
+     ]
+    ]
+   },
+   "checks": [
+    {
+     "cell": "D2",
+     "expected": 100.8,
+     "tolerance": 0.1,
+     "label": "4 crew 30 days"
+    },
+    {
+     "cell": "D3",
+     "expected": 226.8,
+     "tolerance": 0.1,
+     "label": "6 crew 45 days"
+    },
+    {
+     "cell": "D4",
+     "expected": 25.2,
+     "tolerance": 0.1,
+     "label": "3 crew 10 days"
+    }
+   ],
+   "reasoning": "Longer missions with more crew need much more supply.",
+   "tip": "Use cell references so you can change assumptions.",
+   "mistake": "Typing numbers into formulas makes changes error-prone.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  },
+  {
+   "id": "ast-6-debrief",
+   "type": "text",
+   "title": "Honest Debrief",
+   "prompt": "Write a 3-5 sentence debrief after a training spacewalk where you skipped a checklist step but caught it later.",
+   "minLength": 100,
+   "xp": 50,
+   "modelAnswer": "During the practice spacewalk I skipped step 14 of the tether checklist because I felt rushed. I noticed at the next review point, stopped and told the lead before continuing. The cause was that I assumed the step was done by my partner, so we had no verbal confirmation. In future I will read each step back aloud and ask my partner to confirm, and I will report the slip in the debrief rather than hide it.",
+   "reasoning": "A good debrief states what happened, the cause, the honest report and the fix.",
+   "tip": "What, why, honesty, fix.",
+   "mistake": "Hiding a slip is far worse than the slip itself.",
+   "recommendation": "Write down your reasoning and the evidence behind it so a reviewer can verify your conclusion quickly."
+  }
+ ],
+ "caseStudy": {
+  "title": "Case Study: The Unspoken Doubt",
+  "background": "A trainee noticed a possible error in a procedure but did not speak up because the instructor sounded confident. The error was found later in a simulation.",
+  "client": "Training centre",
+  "budget": "Exercise repeated",
+  "timeline": "One week",
+  "challenges": "Hierarchy discouraged questions.",
+  "constraints": "Time pressure.",
+  "questions": [
+   "Why did the trainee stay silent?",
+   "How should doubt be raised?",
+   "What should the instructor do?"
+  ],
+  "solution": "Zenith trains everyone to speak up with a clear phrase and rewards early flags.",
+  "lessonsLearned": "Speak up early and plainly."
+ },
+ "quiz": [
+  {
+   "q": "Consumables depend on:",
+   "options": [
+    "Colour",
+    "Luck",
+    "Crew, days and rate",
+    "Price only"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "EVA margin is:",
+   "options": [
+    "Planned time",
+    "Cost",
+    "Available minus planned time",
+    "Mass"
+   ],
+   "correctIndex": 2
+  },
+  {
+   "q": "Round-trip delay is:",
+   "options": [
+    "Two times one-way",
+    "One-way",
+    "Half",
+    "Zero"
+   ],
+   "correctIndex": 0
+  },
+  {
+   "q": "Closed-loop communication means:",
+   "options": [
+    "Stay silent",
+    "Read back and confirm",
+    "Assume",
+    "Skip"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "q": "The case study failed because:",
+   "options": [
+    "Doubt was not spoken",
+    "Strong team",
+    "Short task",
+    "Good tools"
+   ],
+   "correctIndex": 0
+  }
+ ],
+ "reflection": {
+  "prompts": [
+   "Which skill would you train first?",
+   "How do you raise a concern politely?",
+   "What would you do after a mistake?"
+  ]
+ },
+ "certificate": {
+  "name": "Astronaut Readiness: Mission Skills — Planning & Teamwork",
+  "nameAz": "Astronavt Hazırlığı: Missiya Bacarıqları — Planlama və Komanda İşi",
+  "totalXp": 235
+ }
+}
