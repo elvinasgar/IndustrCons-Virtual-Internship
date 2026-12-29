@@ -26,6 +26,9 @@
   // Finite, hand-maintained skill translation dictionary — keeps the credential
   // strictly single-language even though the underlying internship data is English-only.
   const SKILL_AZ = {
+    "Life Support Planning": "Həyat Təminatının Planlaşdırılması",
+    "EVA Planning": "Açıq Kosmosa Çıxışın Planlaşdırılması (EVA)",
+    "Crew Teamwork": "Ekipaj Komanda İşi",
     "Battery Sizing": "Batareyanın Ölçüləndirilməsi",
     "Collision Risk Assessment": "Toqquşma Riskinin Qiymətləndirilməsi",
     "Thrust-to-Weight": "İtələmə/Çəki Nisbəti",
