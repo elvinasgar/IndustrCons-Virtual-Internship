@@ -530,5 +530,19 @@
       "Agricultural Insight"
     ],
     "color": "#047857"
+  },
+  {
+    "id": "zenith-crew",
+    "name": "Zenith Crew Training Centre",
+    "country": "Germany",
+    "founded": 2010,
+    "mission": "Prepare people to live, work and decide well in space.",
+    "culture": "Checklists, calm voices and honest debriefs. Teamwork is trained as hard as technique.",
+    "projects": [
+      "Station Crew Preparation",
+      "Lunar Surface Analogue Training",
+      "Spacewalk Procedures Course"
+    ],
+    "color": "#7C3AED"
   }
 ]

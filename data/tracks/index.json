@@ -1852,5 +1852,23 @@
     "certificate": true,
     "playable": true,
     "summary": "Protect a satellite from debris — collision probability against thresholds, avoidance burn size, a risk table in Excel and a manoeuvre recommendation."
+  },
+  {
+    "id": "astronaut-readiness-mission-skills-zenith",
+    "title": "Astronaut Readiness: Mission Skills",
+    "company": "Zenith Crew Training Centre",
+    "companyId": "zenith-crew",
+    "category": "Human Spaceflight",
+    "difficulty": "Beginner",
+    "durationHours": 6,
+    "taskCount": 6,
+    "skills": [
+      "Life Support Planning",
+      "EVA Planning",
+      "Crew Teamwork"
+    ],
+    "certificate": true,
+    "playable": true,
+    "summary": "Practise the thinking of a crew member — life-support planning, spacewalk margins, communication delay, teamwork, a consumables table in Excel and a debrief."
   }
 ]
