@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road to Space: Becoming an Astronaut — IndustrCons</title>
+<meta name="description" content="An honest guide to becoming an astronaut: real requirements from NASA and ESA, odds, training, a self-check, and space careers you can start now.">
+<link rel="canonical" href="https://elvinasgar.github.io/IndustrCons-Virtual-Internship/astronaut.html">
+<meta property="og:title" content="Road to Space: Becoming an Astronaut — IndustrCons"><meta property="og:type" content="website">
+<meta property="og:url" content="https://elvinasgar.github.io/IndustrCons-Virtual-Internship/astronaut.html">
+<link rel="icon" type="image/svg+xml" href="assets/icons/mark.svg">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('ic_theme') || 'light');</script>
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/components.css?v=2">
+<style>
+.as-hero{padding:26px 22px;border-radius:18px;background:radial-gradient(circle at 85% 15%,#5b21b6 0,#0b1226 62%);color:#fff;margin-bottom:30px;position:relative;overflow:hidden}
+.as-hero h1{color:#fff;margin:0 0 8px;font-size:var(--step-3)}.as-hero p{color:#ddd6fe;max-width:680px;margin:0}
+.as-hero:after{content:"👩‍🚀";position:absolute;right:16px;top:8px;font-size:3.4rem}
+.as-sec{margin:0 0 38px}.as-sec h2{font-size:var(--step-2);margin:0 0 6px}.as-sub{color:var(--ink-soft);margin:0 0 14px;max-width:720px}
+.as-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.as-card{padding:16px}.as-card h3{margin:4px 0;font-size:1.02rem}.as-card p{margin:4px 0;font-size:.9rem;color:var(--ink-soft)}
+.as-big{font-size:1.9rem;font-weight:800;color:#6d28d9}
+.as-tbl{width:100%;border-collapse:collapse;font-size:.9rem}.as-tbl th,.as-tbl td{padding:10px;border-top:1px solid var(--line-soft);text-align:left;vertical-align:top}.as-tbl th{color:var(--ink-soft);font-weight:600;width:22%}
+.as-tblwrap{overflow-x:auto;padding:4px 10px}
+.as-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.as-form label{display:grid;gap:4px;font-size:.88rem}.as-form select{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.as-bar{height:9px;border-radius:6px;background:var(--line);overflow:hidden;margin:4px 0 10px}.as-bar i{display:block;height:100%;background:#7c3aed}
+.as-note{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:12px}
+.as-trk{display:flex;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;margin-bottom:8px}.as-trk:hover{border-color:#7c3aed}
+</style></head>
+<body data-page="tracks">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="navbarInclude"></div>
+<main id="main" class="section-tight"><div class="container">
+ <div class="as-hero"><h1 id="t1"></h1><p id="t2"></p></div>
+ <section class="as-sec"><h2 id="h1"></h2><p class="as-sub" id="p1"></p><div class="as-grid" id="odds"></div></section>
+ <section class="as-sec"><h2 id="h2"></h2><p class="as-sub" id="p2"></p><div class="card as-tblwrap"><table class="as-tbl" id="tbl"></table></div></section>
+ <section class="as-sec"><h2 id="h3"></h2><p class="as-sub" id="p3"></p><div class="as-grid" id="train"></div></section>
+ <section class="as-sec"><h2 id="h4"></h2><p class="as-sub" id="p4"></p><div class="as-grid" id="blocks"></div></section>
+ <section class="as-sec" id="check"><h2 id="h5"></h2><p class="as-sub" id="p5"></p>
+  <div class="card" style="padding:18px"><div class="as-form" id="form"></div><button class="btn btn-primary" id="go"></button><div id="out" style="margin-top:16px"></div></div></section>
+ <section class="as-sec"><h2 id="h6"></h2><p class="as-sub" id="p6"></p><div id="tracks"></div></section>
+ <p class="as-note" id="note"></p><p class="as-note" id="src"></p>
+</div></main>
+<div id="footerInclude"></div>
+<script src="js/i18n.js"></script><script src="js/storage.js"></script><script src="js/main.js"></script>
+<script>
+(function(){
+ const TR=[['astronaut-readiness-mission-skills-zenith','Astronaut Readiness: Mission Skills'],['satellite-systems-engineer-orbitus','Satellite Systems Engineer'],['orbital-mechanics-analyst-meridian','Orbital Mechanics Analyst'],['mission-operations-engineer-meridian','Mission Operations Engineer'],['spacecraft-power-engineer-orbitus','Spacecraft Power Engineer'],['gnc-engineer-orbitus','Attitude Control (GNC) Engineer']];
+ const U={en:{
+  t1:'Road to Space: Becoming an Astronaut',t2:'An honest guide: what agencies actually require, how rare selection is, what training looks like, and what you can build starting now. Many people reach space-sector careers even if they never fly.',
+  h1:'The reality check',p1:'Astronaut selection is extremely competitive and happens only every few years.',
+  odds:[['10','candidates selected by NASA in 2025 from more than 8,000 applicants (about 0.1%)'],['~2 years','of candidate training before being eligible for flight assignment (NASA)'],['23,000+','applications to ESA in its 2021–22 selection, which aimed to recruit about 4–6 new astronauts'],['Rare','Calls open every few years. Requirements change, so always read the current call.']],
+  h2:'What the agencies required in recent calls',p2:'Taken from the NASA 2024 call and the ESA 2021–22 call. Check the current call before planning.',
+  tbl:[['','NASA (2024 call)','ESA (2021–22 call)'],['Nationality','United States citizenship','National of an ESA Member or Associate Member State'],['Education','Master\'s degree in a STEM field, or alternatives such as two years of doctoral work, a medical degree or test pilot school','Master\'s degree in natural sciences, medicine, engineering, mathematics or computer science; PhD is an asset'],['Experience','At least three years of related professional experience (or 750 hours as pilot-in-command of high-performance jets)','At least three years of professional experience after graduation'],['Health','Pass NASA\'s long-duration astronaut flight physical','Pass a European Part-MED Class 2 medical; height 150–190 cm; 20/20 vision (corrected is acceptable)'],['Other','Strong leadership, teamwork and communication skills','Age 50 or younger when applying; English at CEFR C1; Russian is an asset; a separate parastronaut feasibility project exists']],
+  h3:'What candidate training includes',p3:'According to NASA\'s description of its 2025 class.',
+  train:[['Station and Moon operations','Instruction for the International Space Station and Artemis missions.'],['Robotics and spacewalks','Robotics training and simulated spacewalks.'],['Flying and survival','Flying high-performance jets, plus land and water survival.'],['Science and medicine','Geology, space medicine and physiology.'],['Language','Foreign language training.']],
+  h4:'Building blocks of a strong profile',p4:'Nobody can guarantee selection. These are the areas agencies look at.',
+  blocks:[['Strong technical degree','STEM master\'s or medicine, with solid grades and real project work.'],['Years of real work','Engineering, research, medicine or piloting: experience that shows judgement.'],['Health and fitness','Stay fit and healthy; long-duration flight medicals are strict.'],['Languages','Excellent English; a second language (Russian is an asset at ESA) helps.'],['Teamwork and leadership','Remote expeditions, volunteer rescue, team sport, leading projects.'],['Hands-on skills','Pilot or diving certificates, wilderness experience, programming and robotics.']],
+  h5:'Self-check (for reflection only)',p5:'This is not an eligibility decision. It shows which areas to strengthen. Nothing is saved or sent.',
+  f:[['Where are you a citizen?','cit',['United States','ESA Member or Associate Member State','Another country (for example Azerbaijan)']],['Education','edu',['None yet','Bachelor\'s in progress','Bachelor\'s (STEM)','Master\'s (STEM) or medical degree','PhD']],['Related work experience','exp',['None','Under 1 year','1–3 years','3 years or more']],['Health and fitness','fit',['Not sure','Average','Train regularly','Strong and medically cleared for demanding work']],['English level','eng',['A2 or lower','B1','B2','C1 or higher']],['Teamwork and leadership','team',['Little so far','Some team projects','Led projects or teams','Led in demanding or remote conditions']],['Hands-on skills','skills',['None yet','One (for example diving)','Two or more','Pilot licence or equivalent plus others']]],
+  go:'Show my profile',dims:{edu:'Education',exp:'Experience',fit:'Health & fitness',eng:'English',team:'Teamwork & leadership',skills:'Hands-on skills'},
+  tips:{edu:'Plan a STEM master\'s degree or a medical degree.',exp:'Seek 3+ years of real technical, scientific, medical or flying work.',fit:'Build regular training and keep health checks up to date.',eng:'Reach English C1: it is the working language of crews and agencies.',team:'Lead a project, a club or an expedition and learn to debrief honestly.',skills:'Add a certificate such as diving or a pilot licence, plus programming.'},
+  cit:['NASA\'s last call required US citizenship, so you can apply there only as a US citizen.','ESA\'s last call was for nationals of ESA Member or Associate Member States, so check whether your country is on the list.','NASA and ESA calls are limited by nationality. Check whether your own country has a space agency or astronaut programme. Otherwise the strongest routes are careers in the space sector (agencies, satellite operators, industry, research) and, increasingly, private missions. Rules change, so verify the current calls.'],
+  strong:'Stronger',weak:'Needs work',next:'Next steps for your weakest areas',
+  h6:'Start now: space careers and practice',p6:'You do not have to wait for a call. These simulations build the skills used in the space sector.',
+  note:'Educational guidance only. Selection rules and nationality conditions change with each call. IndustrCons is not affiliated with NASA, ESA or any agency, and its certificates are practice credentials, not astronaut qualifications.',
+  src:'Sources: '},
+ az:{
+  t1:'Kosmosa gedən yol: Astronavt olmaq',t2:'Dürüst bələdçi: agentliklər real olaraq nə tələb edir, seçim nə qədər nadirdir, təlim necə keçir və bu gündən nə qura bilərsiniz. Çox adam heç vaxt uçmasa da kosmos sektorunda karyera qurur.',
+  h1:'Reallıq yoxlaması',p1:'Astronavt seçimi çox rəqabətlidir və bir neçə ildən bir keçirilir.',
+  odds:[['10','namizəd NASA tərəfindən 2025-də 8 000-dən çox müraciətçi arasından seçilib (təxminən 0,1%)'],['~2 il','uçuşa təyinata uyğun olmazdan əvvəl namizəd təlimi (NASA)'],['23 000+','ESA-nın 2021–22 seçimində müraciət; hədəf təxminən 4–6 yeni astronavt idi'],['Nadir','Müsabiqələr bir neçə ildən bir açılır. Tələblər dəyişir, həmişə cari elanı oxuyun.']],
+  h2:'Son müsabiqələrdə agentliklərin tələbləri',p2:'NASA-nın 2024 və ESA-nın 2021–22 elanlarından götürülüb. Planlaşdırmadan əvvəl cari elana baxın.',
+  tbl:[['','NASA (2024 elanı)','ESA (2021–22 elanı)'],['Vətəndaşlıq','ABŞ vətəndaşlığı','ESA Üzv və ya Assosiasiya Üzvü dövlətin vətəndaşı'],['Təhsil','STEM sahəsində magistr dərəcəsi; alternativlər: iki illik doktorantura, tibb dərəcəsi və ya sınaq pilotu məktəbi','Təbiət elmləri, tibb, mühəndislik, riyaziyyat və ya informatika üzrə magistr; PhD üstünlükdür'],['Təcrübə','Ən azı üç il əlaqəli peşə təcrübəsi (və ya yüksək performanslı reaktiv təyyarələrdə 750 saat komandir pilot)','Məzun olduqdan sonra ən azı üç il peşə təcrübəsi'],['Sağlamlıq','NASA-nın uzunmmüddətli astronavt uçuş tibbi müayinəsindən keçmək','Avropa Part-MED Class 2 tibbi müayinəsi; boy 150–190 sm; 20/20 görmə (korreksiya ilə məqbuldur)'],['Digər','Güclü liderlik, komanda işi və ünsiyyət bacarığı','Müraciət zamanı 50 yaş və ya daha az; İngilis dili CEFR C1; rus dili üstünlükdür; ayrıca parastronavt fizibilite layihəsi mövcuddur']],
+  h3:'Namizəd təlimi nələri əhatə edir',p3:'NASA-nın 2025 sinfi haqqında təsvirinə görə.',
+  train:[['Stansiya və Ay əməliyyatları','Beynəlxalq Kosmik Stansiya və Artemis missiyaları üzrə təlim.'],['Robototexnika və açıq kosmos','Robototexnika təlimi və simulyasiya edilən açıq kosmos çıxışları.'],['Uçuş və sağ qalma','Yüksək performanslı reaktiv təyyarələrlə uçuş, quru və su üzərində sağ qalma.'],['Elm və tibb','Geologiya, kosmik tibb və fiziologiya.'],['Dil','Xarici dil təlimi.']],
+  h4:'Güclü profilin tikinti blokları',p4:'Heç kim seçimə zəmanət verə bilməz. Agentliklər bu sahələrə baxır.',
+  blocks:[['Güclü texniki təhsil','STEM magistr və ya tibb, yaxşı qiymətlər və real layihə təcrübəsi.'],['Real iş illəri','Mühəndislik, tədqiqat, tibb və ya pilotluq: mühakimə qabiliyyətini göstərən təcrübə.'],['Sağlamlıq və fitness','Fit və sağlam qalın; uzunmüddətli uçuş tibbi müayinələri sərtdir.'],['Dillər','Əla İngilis dili; ikinci dil (ESA-da rus dili üstünlükdür) kömək edir.'],['Komanda işi və liderlik','Uzaq ekspedisiyalar, könüllü xilasetmə, komanda idmanı, layihələrə rəhbərlik.'],['Praktiki bacarıqlar','Pilot və ya dalğıc sertifikatları, təbiətdə təcrübə, proqramlaşdırma və robototexnika.']],
+  h5:'Özünü yoxlama (yalnız düşüncə üçün)',p5:'Bu, uyğunluq qərarı deyil. Hansı sahələri gücləndirməli olduğunuzu göstərir. Heç nə saxlanmır və göndərilmir.',
+  f:[['Hansı ölkənin vətəndaşısınız?','cit',['ABŞ','ESA Üzv və ya Assosiasiya Üzvü dövlət','Digər ölkə (məsələn, Azərbaycan)']],['Təhsil','edu',['Hələ yoxdur','Bakalavr (davam edir)','Bakalavr (STEM)','Magistr (STEM) və ya tibb dərəcəsi','PhD']],['Əlaqəli iş təcrübəsi','exp',['Yoxdur','1 ildən az','1–3 il','3 il və daha çox']],['Sağlamlıq və fitness','fit',['Əmin deyiləm','Orta','Müntəzəm məşq edirəm','Güclü və ağır iş üçün tibbi təsdiqlənmiş']],['İngilis dili səviyyəsi','eng',['A2 və aşağı','B1','B2','C1 və yuxarı']],['Komanda işi və liderlik','team',['Hələ az','Bəzi komanda layihələri','Layihə və ya komandaya rəhbərlik etmişəm','Çətin və ya uzaq şəraitdə rəhbərlik etmişəm']],['Praktiki bacarıqlar','skills',['Hələ yoxdur','Biri (məsələn, dalğıclıq)','İki və daha çox','Pilot vəsiqəsi və ya ekvivalent və digərləri']]],
+  go:'Profilimi göstər',dims:{edu:'Təhsil',exp:'Təcrübə',fit:'Sağlamlıq və fitness',eng:'İngilis dili',team:'Komanda işi və liderlik',skills:'Praktiki bacarıqlar'},
+  tips:{edu:'STEM magistr və ya tibb dərəcəsi planlayın.',exp:'3+ il real texniki, elmi, tibbi və ya uçuş təcrübəsi qazanın.',fit:'Müntəzəm məşq qurun və sağlamlıq yoxlamalarını vaxtında edin.',eng:'İngilis dilində C1-ə çatın: ekipaj və agentliklərin iş dilidir.',team:'Layihəyə, klubun və ya ekspedisiyaya rəhbərlik edin və dürüst debrif keçirməyi öyrənin.',skills:'Dalğıc və ya pilot vəsiqəsi kimi sertifikat və proqramlaşdırma əlavə edin.'},
+  cit:['NASA-nın son elanı ABŞ vətəndaşlığı tələb edirdi, yəni yalnız ABŞ vətəndaşı kimi müraciət edə bilərsiniz.','ESA-nın son elanı ESA Üzv və ya Assosiasiya Üzvü dövlətlərin vətəndaşları üçün idi, ölkənizin siyahıda olub-olmadığını yoxlayın.','NASA və ESA elanları vətəndaşlıqla məhdudlaşır. Ölkənizin kosmik agentliyi və ya astronavt proqramı olub-olmadığını yoxlayın. Əks halda ən güclü yollar kosmos sektorunda karyera (agentliklər, peyk operatorları, sənaye, tədqiqat) və getdikcə artan özəl missiyalardır. Qaydalar dəyişir, cari elanları yoxlayın.'],
+  strong:'Güclü',weak:'İnkişaf lazımdır',next:'Ən zəif sahələr üçün növbəti addımlar',
+  h6:'İndi başlayın: kosmos karyeraları və məşq',p6:'Elanı gözləmək məcburi deyil. Bu simulyasiyalar kosmos sektorunda işlənən bacarıqları inkişaf etdirir.',
+  note:'Yalnız təhsil xarakterli istiqamətləndirmədir. Seçim qaydaları və vətəndaşlıq şərtləri hər elanla dəyişir. IndustrCons NASA, ESA və ya heç bir agentliklə əlaqəli deyil, sertifikatları təcrübə sertifikatlarıdır, astronavt ixtisası deyil.',
+  src:'Mənbələr: '}};
+ let lang='en';const $=i=>document.getElementById(i);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let vals={};
+ function draw(){const t=U[lang];['t1','t2','h1','p1','h2','p2','h3','p3','h4','p4','h5','p5','h6','p6'].forEach(k=>$(k).textContent=t[k]);
+  $('odds').innerHTML=t.odds.map(o=>`<div class="card as-card"><div class="as-big">${esc(o[0])}</div><p>${esc(o[1])}</p></div>`).join('');
+  $('tbl').innerHTML=t.tbl.map((r,i)=>i===0?`<tr>${r.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`:`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+  $('train').innerHTML=t.train.map(o=>`<div class="card as-card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join('');
+  $('blocks').innerHTML=t.blocks.map(o=>`<div class="card as-card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join('');
+  $('form').innerHTML=t.f.map(f=>`<label>${esc(f[0])}<select data-k="${f[1]}">${f[2].map((o,i)=>`<option value="${i}" ${vals[f[1]]==i?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`).join('');
+  document.querySelectorAll('#form select').forEach(s=>s.onchange=()=>{vals[s.dataset.k]=+s.value});
+  $('go').textContent=t.go;$('go').onclick=result;
+  $('tracks').innerHTML=TR.map(x=>`<a class="as-trk" href="internship-detail.html?id=${x[0]}"><strong>${esc(x[1])}</strong><span>→</span></a>`).join('');
+  $('note').textContent=t.note;
+  $('src').innerHTML=t.src+'<a href="https://nasa.gov/news-release/nasa-seeks-next-generation-of-explorers-to-join-astronaut-corps" target="_blank" rel="noopener">NASA — call for astronaut candidates</a> · <a href="https://www.nasa.gov/news-release/nasa-selects-all-american-2025-class-of-astronaut-candidates" target="_blank" rel="noopener">NASA — 2025 astronaut candidate class</a> · <a href="https://www.esa.int/about_us/careers_at_ESA/ESA_astronaut_selection/astronaut_selection_2021-22_FAQs" target="_blank" rel="noopener">ESA — astronaut selection 2021–22 FAQs</a>';
+  document.title=t.t1+' — IndustrCons';if($('out').innerHTML)result()}
+ function result(){const t=U[lang];const maxes={edu:4,exp:3,fit:3,eng:3,team:3,skills:3};const dims=Object.keys(maxes);
+  document.querySelectorAll('#form select').forEach(s=>vals[s.dataset.k]=+s.value);
+  const sc=dims.map(k=>({k,p:(vals[k]||0)/maxes[k]}));
+  const weak=[...sc].sort((a,b)=>a.p-b.p).filter(x=>x.p<0.67).slice(0,3);
+  $('out').innerHTML=`<p><strong>${esc(t.cit[vals.cit||0])}</strong></p>`+sc.map(x=>`<div><div style="display:flex;justify-content:space-between;font-size:.9rem"><span>${esc(t.dims[x.k])}</span><span>${Math.round(x.p*100)}% · ${x.p>=0.67?t.strong:t.weak}</span></div><div class="as-bar"><i style="width:${Math.max(4,x.p*100)}%"></i></div></div>`).join('')+(weak.length?`<h4>${t.next}</h4><ul>${weak.map(w=>`<li><strong>${esc(t.dims[w.k])}:</strong> ${esc(t.tips[w.k])}</li>`).join('')}</ul>`:'')}
+ try{lang=localStorage.getItem('ic_lang')||'en'}catch(e){} if(!U[lang])lang='en';
+ draw();if(window.IC&&IC.i18n)IC.i18n.onChange(l=>{if(U[l]&&l!==lang){lang=l;draw()}});
+})();
+</script></body></html>
